@@ -1,0 +1,23 @@
+{
+  "source": "Output 8 curve, software sensor 16 on firmware 1021, 12 Dec 2026. From bulk completion to first report, then the next.",
+  "fields": ["sensor16","controller","power"],
+  "settings": [[86,15],[87,160],[685,2],[688,0],[689,20],[704,0],[705,0],[706,9],[707,196],[709,40],[710,10],[711,140],[712,10],[713,240],[715,84],[716,11],[717,184],[719,28],[721,128],[722,12],[723,228],[725,72],[727,172],[729,16],[731,116],[733,216],[735,60],[740,2],[741,89],[742,4],[743,178],[744,7],[745,11],[746,9],[747,100],[748,11],[749,189],[750,14],[751,22],[752,16],[753,111],[754,18],[755,200],[756,21],[757,33],[758,23],[759,122],[760,25],[761,211],[762,28],[763,44],[764,30],[765,133],[766,32],[767,222],[768,35],[769,55],[1629,83],[1630,243]],
+  "steps": [
+    {"before_ms":653,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c1c00000000000000000000000000000003204f","status":[[3100,3606,3797],[3100,3606,3797]]},
+    {"before_ms":258,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c26000000000000000000000000000000038d7d","status":[[3110,3666,3856],[3110,3666,3856]]},
+    {"before_ms":133,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c3000000000000000000000000000000003e993","status":[[3120,3726,3914],[3120,3726,3914]]},
+    {"before_ms":100,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c3a000000000000000000000000000000034bb5","status":[[3130,3786,3972],[3130,3786,3972]]},
+    {"before_ms":56,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c4400000000000000000000000000000003f3f4","status":[[3140,3846,4030],[3140,3846,4030]]},
+    {"before_ms":32,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c4e0000000000000000000000000000000351d2","status":[[3150,3906,4088],[3150,3906,4088]]},
+    {"before_ms":19,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c5800000000000000000000000000000003353c","status":[[3150,3966,4088],[3160,3966,4147]]},
+    {"before_ms":15,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c6200000000000000000000000000000003980e","status":[[3160,3966,4147],[3170,4026,4205]]},
+    {"before_ms":2,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c6c00000000000000000000000000000003fb6a","status":[[3170,4026,4205],[3180,4086,4263]]},
+    {"before_ms":38,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c76000000000000000000000000000000039c41","status":[[3190,4146,4321],[3190,4146,4321]]},
+    {"before_ms":54,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c80000000000000000000000000000000030ee6","status":[[3200,4207,4380],[3200,4207,4380]]},
+    {"before_ms":21,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c8a00000000000000000000000000000003acc0","status":[[3210,4267,4380],[3210,4267,4438]]},
+    {"before_ms":17,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c94000000000000000000000000000000030aa9","status":[[3210,4267,4438],[3220,4327,4497]]},
+    {"before_ms":23,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0c9e00000000000000000000000000000003a88f","status":[[3230,4327,4497],[3230,4387,4555]]},
+    {"before_ms":9,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0ca8000000000000000000000000000000030678","status":[[3230,4387,4555],[3240,4447,4613]]},
+    {"before_ms":45,"bulk":"047fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff0cb2000000000000000000000000000000036153","status":[[3250,4507,4671],[3250,4507,4671]]}
+  ]
+}

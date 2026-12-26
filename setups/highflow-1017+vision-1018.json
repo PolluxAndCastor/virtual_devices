@@ -1,0 +1,26 @@
+{
+  "collector": "0.6.0",
+  "devices": [
+    {
+      "folder": "highflow-1017",
+      "said": {
+        "display": "flow 179.1 l/h and coolant 23.8 °C",
+        "flow": "DP Ultra, fittings over 7 mm",
+        "light": "orange and red, circling",
+        "sensors": "no sensors connected",
+        "signal": "no signal cable",
+        "strips": "no leds strips"
+      }
+    },
+    {
+      "folder": "vision-1018",
+      "said": {
+        "display": "standby display (vision logo)",
+        "sensors": "no sensors connected"
+      }
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-24",
+  "system": "linux"
+}

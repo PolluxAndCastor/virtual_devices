@@ -1,0 +1,49 @@
+{
+  "format": 2,
+  "name": "aquaero",
+  "model": "aquaero6",
+  "product": 61441,
+  "firmware": 2104,
+  "unit": 1,
+  "interface": 2,
+  "reports": {"2":[[1,1,903],[1,3,8],[1,12,1038],[2,4,2114],[2,6,7],[2,7,17],[2,9,1038],[2,10,28],[3,8,2113],[3,11,2707]]},
+  "byteorder": "big",
+  "firmware_offset": 11,
+  "serial_offset": 7,
+  "serial_size": 4,
+  "status": {"id":1,"kind":"input","period_ms":1000},
+  "settings": 11,
+  "names": null,
+  "save": null,
+  "save_kind": "output",
+  "checksum": "none",
+  "counters": [
+    {"offset":1,"size":4,"step_ms":1000},
+    {"offset":17,"size":4,"step_ms":1000},
+    {"offset":21,"size":4,"step_ms":1000}
+  ],
+  "packets": [
+    {"id":7,"kind":"output","length":17}
+  ],
+  "changed": [
+    {"length":4,"offset":7,"report":[1,1],"why":"serial"}
+  ],
+  "missing": [
+    {"what":"hid-report-descriptor-0.bin","why":"Windows does not give it out"},
+    {"what":"hid-report-descriptor-1.bin","why":"Windows does not give it out"},
+    {"what":"original hid-report-descriptor-2.bin","why":"Windows hides it, so the file is rebuilt from what Windows shows, with the right length"},
+    {"what":"feature 0x08","why":"picture"},
+    {"what":"pages.jsonl: dialogs, menus and choices","why":"opening them could change a setting"},
+    {"what":"pages.jsonl: other entries of sensorView in Sensors","why":"only the entry the software showed was read"},
+    {"what":"pages.jsonl: other entries of virtualsensorView in Sensors","why":"only the entry the software showed was read"},
+    {"what":"pages.jsonl: other entries of softwaresensorView in Sensors","why":"only the entry the software showed was read"},
+    {"what":"pages.jsonl: other entries of flowsensorView in Sensors","why":"only the entry the software showed was read"},
+    {"what":"pages.jsonl: other entries of powersensorView in Sensors","why":"only the entry the software showed was read"},
+    {"what":"pages.jsonl: other entries of sourceList in Information pages","why":"only the entry the software showed was read"},
+    {"what":"pages.jsonl: other entries of targetScreens in Information pages","why":"only the entry the software showed was read"}
+  ],
+  "software": "X.96",
+  "recorded": "2026-12-24",
+  "statuses": 120,
+  "made_with": "collector 0.6.1 windows"
+}

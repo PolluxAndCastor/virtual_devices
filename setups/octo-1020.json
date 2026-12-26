@@ -1,0 +1,28 @@
+{
+  "collector": "0.6.0",
+  "devices": [
+    {
+      "folder": "octo-1020",
+      "outputs": [
+        "fan",
+        "fan",
+        "fan",
+        "fan",
+        "empty",
+        "fan",
+        "fan",
+        "pump"
+      ],
+      "said": {
+        "flow": "DP Ultra, fittings over 7 mm",
+        "light": "red and orange",
+        "sensors": "sensor 1 and 2 in the coolant, sensor 3 and 4 air outside/inside",
+        "signal": "no signal cable",
+        "strips": "two strips with 30 and 45 LEDs respectively"
+      }
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-24",
+  "system": "linux"
+}

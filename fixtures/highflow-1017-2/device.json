@@ -1,0 +1,77 @@
+{
+  "format": 2,
+  "name": "high flow NEXT",
+  "product": 61458,
+  "model": "highflow",
+  "firmware": 1017,
+  "unit": 2,
+  "interface": 1,
+  "reports": {
+    "1": [[1, 1, 164], [2, 2, 11], [3, 3, 682], [3, 8, 773], [3, 12, 1025]]
+  },
+  "firmware_offset": 13,
+  "serial_offset": 3,
+  "save_kind": "output",
+  "software": "",
+  "recorded": "2026-12-23",
+  "statuses": 121,
+  "changed": [
+    {"report": [3, 8], "offset": 3, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 27, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 51, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 75, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 99, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 123, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 147, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 171, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 195, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 219, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 243, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 267, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 291, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 315, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 339, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 363, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 387, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 411, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 435, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 459, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 483, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 507, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 531, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 555, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 579, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 603, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 627, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 651, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 675, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 699, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 723, "length": 24, "why": "name"},
+    {"report": [3, 8], "offset": 747, "length": 24, "why": "name"}
+  ],
+  "missing": [
+    {"what": "feature 0x0c", "why": "picture"}
+  ],
+  "made_with": "recorder linux, repacked from the serial-masked recording in #15",
+  "byteorder": "big",
+  "serial_size": 4,
+  "status": {
+    "kind": "input",
+    "id": 1,
+    "period_ms": 1009
+  },
+  "settings": 3,
+  "names": 8,
+  "save": {
+    "kind": "output",
+    "data": "02000000020000000034c6"
+  },
+  "checksum": "crc16_usb",
+  "counters": [
+    {"offset": 20, "size": 4, "step_ms": 100},
+    {"offset": 101, "size": 4, "step_ms": 120716},
+    {"offset": 105, "size": 4, "step_ms": 203.6},
+    {"offset": 109, "size": 4, "step_ms": 1000}
+  ],
+  "packets": []
+}

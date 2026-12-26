@@ -1,0 +1,41 @@
+{
+  "aquabus": [
+    {
+      "from": 1,
+      "said": "yes",
+      "to": 0
+    }
+  ],
+  "collector": "0.6.1",
+  "devices": [
+    {
+      "folder": "aquaero6-2104",
+      "outputs": [
+        "pump",
+        "pump",
+        "fan",
+        "empty"
+      ],
+      "said": {
+        "flow": "Aqua Computer high flow (53068), DP Ultra, fittings over 7 mm",
+        "sensors": "Sensor 1 = Temp CPU Rad, Sensor 2 = Temp GPU Rad, Sensor 3 = T° Ambient, Sensor 4 = poweradjust 4, Sensor 5 = Fan amplifier 1, Sensor 6 = Fan amplifier 2, Sensor 7 = Fan amplifier 3, Sensor 8 = Fan amplifier 4"
+      }
+    },
+    {
+      "folder": "quadro-1034",
+      "outputs": [
+        "fan",
+        "fan",
+        "fan",
+        "fan"
+      ],
+      "said": {
+        "light": "REd slowing pulse",
+        "sensors": "Sesnor 3 = Ambient Temperature, Sensor 4 = Coolant Temperature before Radiator"
+      }
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-24",
+  "system": "windows"
+}

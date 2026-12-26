@@ -1,0 +1,56 @@
+{
+  "opening": [
+    [3, 3, 1025],
+    [3, 8, 1025]
+  ],
+  "commands": {
+    "refused 0x06 8006000600": {"first": "8006000600000a00", "times": 2, "ms": [97638, 276617]},
+    "output 0x02 0200000002": {"first": "02000000020000000034c6", "times": 86, "ms": [1708716, 1714693, 1720632, 1728423, 1939677, 1945791, 1953209, 2030045]},
+    "output 0x02 0200000009": {"first": "020000000900000000f563", "times": 1, "ms": [1738526]},
+    "bulk 0x04 04061a7fff": {"first": "04061a7fff7fff7fff7fff7fff7fff7fff050000000000000073e9", "times": 1, "ms": [1784356]},
+    "bulk 0x04 0400a97fff": {"first": "0400a97fff7fff7fff7fff7fff7fff7fff05000000000000005a49", "times": 2, "ms": [1785368, 1787382]},
+    "bulk 0x04 0400ab7fff": {"first": "0400ab7fff7fff7fff7fff7fff7fff7fff050000000000000023d0", "times": 1, "ms": [1786376]},
+    "bulk 0x04 0400007fff": {"first": "0400007fff7fff7fff7fff7fff7fff7fff05000000000000001f11", "times": 4, "ms": [1788389, 1801488, 1803499, 1808538]},
+    "bulk 0x04 04cf2c7fff": {"first": "04cf2c7fff7fff7fff7fff7fff7fff7fff0500000000000000aafa", "times": 1, "ms": [1789397]},
+    "bulk 0x04 0480027fff": {"first": "0480027fff7fff7fff7fff7fff7fff7fff050000000000000088ef", "times": 7, "ms": [1790404, 1791412, 1792420, 1805515, 1806523, 1807530, 1809546]},
+    "bulk 0x04 0449487fff": {"first": "0449487fff7fff7fff7fff7fff7fff7fff050000000000000022ca", "times": 1, "ms": [1793428]},
+    "bulk 0x04 047ffe7fff": {"first": "047ffe7fff7fff7fff7fff7fff7fff7fff05000000000000009ac1", "times": 11, "ms": [1797457, 1798464, 1799471, 1800479, 1810554, 1811562, 1812568, 1813576]},
+    "bulk 0x04 0401347fff": {"first": "0401347fff7fff7fff7fff7fff7fff7fff05000000000000006c29", "times": 4, "ms": [1802493, 1804507, 1823648, 1825663]},
+    "bulk 0x04 04030d7fff": {"first": "04030d7fff7fff7fff7fff7fff7fff7fff0500000000000000296d", "times": 2, "ms": [1814583, 1829691]},
+    "bulk 0x04 0404357fff": {"first": "0404357fff7fff7fff7fff7fff7fff7fff0500000000000000b0cb", "times": 1, "ms": [1815591]},
+    "bulk 0x04 04009c7fff": {"first": "04009c7fff7fff7fff7fff7fff7fff7fff050000000000000020e1", "times": 2, "ms": [1816599, 1818614]},
+    "bulk 0x04 0401ce7fff": {"first": "0401ce7fff7fff7fff7fff7fff7fff7fff0500000000000000f3dc", "times": 1, "ms": [1817606]},
+    "bulk 0x04 0402717fff": {"first": "0402717fff7fff7fff7fff7fff7fff7fff0500000000000000cf06", "times": 1, "ms": [1819621]},
+    "bulk 0x04 0401427fff": {"first": "0401427fff7fff7fff7fff7fff7fff7fff0500000000000000c0e1", "times": 2, "ms": [1820627, 1822641]},
+    "bulk 0x04 04013e7fff": {"first": "04013e7fff7fff7fff7fff7fff7fff7fff0500000000000000b3d7", "times": 1, "ms": [1821634]},
+    "bulk 0x04 0401387fff": {"first": "0401387fff7fff7fff7fff7fff7fff7fff0500000000000000397c", "times": 2, "ms": [1824656, 1826671]},
+    "bulk 0x04 04009a7fff": {"first": "04009a7fff7fff7fff7fff7fff7fff7fff0500000000000000aa4a", "times": 1, "ms": [1827677]},
+    "bulk 0x04 0409c47fff": {"first": "0409c47fff7fff7fff7fff7fff7fff7fff0500000000000000c6c5", "times": 1, "ms": [1828684]},
+    "bulk 0x04 040fa07fff": {"first": "040fa07fff7fff7fff7fff7fff7fff7fff0500000000000000a092", "times": 1, "ms": [1830698]},
+    "bulk 0x04 040e0a7fff": {"first": "040e0a7fff7fff7fff7fff7fff7fff7fff050000000000000095c3", "times": 1, "ms": [1831704]},
+    "bulk 0xc8 c864": {"first": "c864", "times": 3, "ms": [2072710, 2077266, 2081838]}
+  },
+  "corrections": {
+    "8": [[51, "4e", "00"], [75, "4e", "00"], [483, "4e", "00"], [507, "4e", "00"]]
+  },
+  "skipped": [
+    ["RGBpx", "LED Controller 6", "", "button", "btnDublicate", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Remove limit", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["RGBpx", "LED Controller 1", "", "button", "Source", "off"],
+    ["Display", "", "Display settings", "switch", "invert", "off"],
+    ["System", "", "Device Settings", "button", "Reset device to factory defaults", "left alone"],
+    ["System", "", "Device Settings", "button", "Export settings to file", "left alone"],
+    ["System", "", "Device Settings", "button", "Import settings from file", "left alone"],
+    ["System", "", "Firmware update", "button", "Update firmware now", "left alone"]
+  ]
+}

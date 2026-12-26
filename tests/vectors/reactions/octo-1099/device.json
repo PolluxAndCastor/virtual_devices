@@ -1,0 +1,44 @@
+{
+  "format": 2,
+  "name": "OCTO",
+  "product": 61457,
+  "firmware": 1099,
+  "model": "octo",
+  "unit": 1,
+  "interface": 1,
+  "reports": {
+    "1": [[1, 1, 327], [2, 2, 11], [3, 3, 1631], [3, 8, 1013]]
+  },
+  "firmware_offset": 13,
+  "serial_offset": 3,
+  "save_kind": "output",
+  "software": "",
+  "recorded": "2026-12-23",
+  "statuses": 4,
+  "made_with": "virtual_devices, not from a device",
+  "byteorder": "big",
+  "serial_size": 4,
+  "status": {
+    "kind": "input",
+    "id": 1,
+    "period_ms": 1010
+  },
+  "settings": 3,
+  "names": 8,
+  "save": {
+    "kind": "output",
+    "data": "02000000020000000034c6"
+  },
+  "checksum": "crc16_usb",
+  "counters": [
+    {"offset": 20, "size": 4, "step_ms": 100}
+  ],
+  "packets": [
+    {"kind": "bulk", "id": 4, "length": 51},
+    {"kind": "bulk", "id": 12, "length": 63},
+    {"kind": "bulk", "id": 10, "length": 51},
+    {"kind": "bulk", "id": 11, "length": 364}
+  ],
+  "changed": [],
+  "missing": []
+}

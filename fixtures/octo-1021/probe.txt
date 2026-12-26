@@ -1,0 +1,99 @@
+Coldplate 0.5.0 device report
+Linux 7.3.6-ogc3.1.fc45.x86_64
+Nothing was written to any device.
+Serial numbers were removed: each is shown as #####-##### and its bytes in the reports below are 00. So are the 6 bytes after it on a high flow USB, aquastream XT or poweradjust 3. --with-serial leaves them in.
+Kernel driver aquacomputer_d5next: loaded, in-tree
+
+== OCTO ==
+USB ID:        0c70:f011
+Carried name:  Aqua Computer GmbH & Co. KG OCTO
+Serial number: #####-#####
+Known as:      OCTO (fan controller), supported
+USB interface: 1-8.3:1.1
+USB power:     control on, runtime status active; read before probe opened anything
+Kernel driver: aquacomputer_d5next
+Driver added:  in Linux 5.19 (aquacomputer_d5next); its flow sensor in 6.10
+Node:          /dev/hidraw5
+Kernel sensors: hwmon5, name "octo", 8 pwm files (pwmN sets output N's power preset, which acts only in power-preset mode; each write saves the whole settings), pwmN_enable absent
+    temp1 "Sensor 1" = 33880
+    temp2 "Sensor 2" = cannot be read (No data available (os error 61))
+    temp3 "Sensor 3" = cannot be read (No data available (os error 61))
+    temp4 "Sensor 4" = cannot be read (No data available (os error 61))
+    temp5 "Virtual sensor 1" = cannot be read (No data available (os error 61))
+    temp6 "Virtual sensor 2" = cannot be read (No data available (os error 61))
+    temp7 "Virtual sensor 3" = cannot be read (No data available (os error 61))
+    temp8 "Virtual sensor 4" = cannot be read (No data available (os error 61))
+    temp9 "Virtual sensor 5" = cannot be read (No data available (os error 61))
+    temp10 "Virtual sensor 6" = cannot be read (No data available (os error 61))
+    temp11 "Virtual sensor 7" = cannot be read (No data available (os error 61))
+    temp12 "Virtual sensor 8" = cannot be read (No data available (os error 61))
+    temp13 "Virtual sensor 9" = cannot be read (No data available (os error 61))
+    temp14 "Virtual sensor 10" = cannot be read (No data available (os error 61))
+    temp15 "Virtual sensor 11" = cannot be read (No data available (os error 61))
+    temp16 "Virtual sensor 12" = cannot be read (No data available (os error 61))
+    temp17 "Virtual sensor 13" = cannot be read (No data available (os error 61))
+    temp18 "Virtual sensor 14" = cannot be read (No data available (os error 61))
+    temp19 "Virtual sensor 15" = cannot be read (No data available (os error 61))
+    temp20 "Virtual sensor 16" = cannot be read (No data available (os error 61))
+    fan1 "Fan 1 speed" = 560
+    fan2 "Fan 2 speed" = 484
+    fan3 "Fan 3 speed" = 488
+    fan4 "Fan 4 speed" = 478
+    fan5 "Fan 5 speed" = 489
+    fan6 "Fan 6 speed" = 482
+    fan7 "Fan 7 speed" = 929
+    fan8 "Fan 8 speed" = 0
+    fan9 "Flow speed [dL/h]" = 0
+    power1 "Fan 1 power" = 150000
+    power2 "Fan 2 power" = 30000
+    power3 "Fan 3 power" = 30000
+    power4 "Fan 4 power" = 40000
+    power5 "Fan 5 power" = 40000
+    power6 "Fan 6 power" = 30000
+    power7 "Fan 7 power" = 0
+    power8 "Fan 8 power" = 0
+    in0 "Fan 1 voltage" = 12160
+    in1 "Fan 2 voltage" = 12160
+    in2 "Fan 3 voltage" = 12160
+    in3 "Fan 4 voltage" = 12160
+    in4 "Fan 5 voltage" = 12160
+    in5 "Fan 6 voltage" = 12160
+    in6 "Fan 7 voltage" = 12160
+    in7 "Fan 8 voltage" = 0
+    curr1 "Fan 1 current" = 13
+    curr2 "Fan 2 current" = 3
+    curr3 "Fan 3 current" = 3
+    curr4 "Fan 4 current" = 4
+    curr5 "Fan 5 current" = 4
+    curr6 "Fan 6 current" = 3
+    curr7 "Fan 7 current" = 0
+    curr8 "Fan 8 current" = 0
+Report descriptor, 60 bytes:
+    0600ff0901a1018501150026ff007508964601090181028502150026ff007508
+    960a00090191028503965e060900b20201850896f4030900b20201c0
+Input report 0x01: 327 bytes as described
+Output report 0x02: 11 bytes as described
+Feature report 0x03: 1631 bytes as described
+Feature report 0x08: 1013 bytes as described
+Interface kinds: vendor-defined
+Input report 0x01, 327 bytes, 3 in 3 s; the first:
+    0100020000000003e80001006503fd119c000100000bef4b0000107e032b4b7d
+    01001a000600060007000800060000000090aeffddffdeffdfa9625c5a0d3b7f
+    ff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7fff7f
+    ff7fff7fff0000000000000000000000000000000004c0001d001f00000cd704
+    c0000d000f022e0019000cd704c00003000301e40005000cd704c00003000301
+    e60005000cd704c00003000301dc0006000cd704c00004000401e70007000cd7
+    04c00003000301e00005000cfb04c00000000003a10000000000000000000000
+    00000000000000000003e80c080000000003e80c080000000003e80c08000000
+    0003e80c080000000003e80c080000000003e80c080000000003e80c2d000000
+    0003e800000000000003e827100000000003e827100000000000000000000000
+    0027102710ffff
+
+== USB devices of the vendor ==
+USB ID 0c70:f011 at port 1-8.3: product "OCTO", bcdDevice 0100, 2 interfaces, classes ff 03
+
+== Other programs ==
+Fan control programs running: none
+coldplated (pid 1337180) holds /dev/bus/usb/001/008
+coldplated (pid 1337180) holds /dev/hidraw5
+The open files of 374 processes of other users cannot be read without root.

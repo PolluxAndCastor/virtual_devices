@@ -1,0 +1,15 @@
+{
+  "name": "OCTO",
+  "product": 61457,
+  "firmware": 1020,
+  "interface": 1,
+  "reports": {
+    "1": [[1, 1, 327], [2, 2, 11], [3, 3, 1631], [3, 8, 1013]]
+  },
+  "firmware_offset": 13,
+  "serial_offset": 3,
+  "save_kind": "output",
+  "software": "",
+  "recorded": "2026-12-22",
+  "statuses": 121
+}

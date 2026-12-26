@@ -1,0 +1,2783 @@
+{
+ "about": "Byte vectors from Coldplate's tests for the OCTO (0c70:f011, firmware 1021). Hex is space-separated bytes. 'whole' true: hex is the whole report or packet; false: 'fields' give offset and bytes, the rest is 'base'. Described in docs/spec/golden.md.",
+ "coldplate_commit": "d816c6d",
+ "vectors": [
+  {
+   "id": "save-01",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/mod.rs",
+    "test": "the_save_report_carries_a_valid_checksum",
+    "line": 59,
+    "constant": "SAVE_REPORT, mod.rs line 47"
+   },
+   "kind": "save",
+   "direction": "host-to-device",
+   "transport": "HID output report 0x02, 11 bytes (Coldplate sends it with write() on hidraw; the kernel driver sends it as a feature report)",
+   "whole": true,
+   "hex": "02 00 00 00 02 00 00 00 00 34 c6",
+   "meaning": "Save command: keep the settings and names in force through a power loss. Bytes 9..10 = CRC-16/USB of bytes 1..8 = 0x34C6.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03 > Saving)"
+  },
+  {
+   "id": "query-01",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": null,
+    "line": 113,
+    "constant": "DEVICE_QUERY"
+   },
+   "kind": "query",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0",
+   "whole": true,
+   "hex": "c8 64",
+   "meaning": "Device query. No checksum. The device answers 12 bytes on bulk IN 0x81 (see query-answer-01).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Device query: C8 64); not itself in a test, only a constant"
+  },
+  {
+   "id": "query-answer-01",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "reads_the_recorded_shape_of_a_device_answer",
+    "line": 233
+   },
+   "kind": "query-answer",
+   "direction": "device-to-host",
+   "transport": "bulk IN endpoint 0x81, interface 0, 12 bytes",
+   "whole": true,
+   "hex": "64 30 39 00 2a 03 e8 03 fd 02 00 00",
+   "meaning": "Answer to C8 64: 0 = 0x64; 1..4 serial 0x3039 0x002A = 12345-00042; 5..6 hardware 1000; 7..8 firmware 1021; 9 active profile 2; 10..11 zero. No checksum.",
+   "values": {
+    "serial": "12345-00042",
+    "hardware": 1000,
+    "firmware": 1021,
+    "active_profile": 2
+   },
+   "simulator_hex": "64 27 10 00 01 03 e8 03 fd 02 00 00",
+   "serial_note": "12345-00042 is Coldplate's placeholder, not a real serial. simulator_hex puts the simulator's 10000-00001 (27 10 00 01) at bytes 1..4.",
+   "provenance": "recorded on device (shape); the serial is a placeholder and the profile value is the test's",
+   "evidence": "seen (octo-protocol.md, Device query: C8 64); the test says 'recorded shape', so the exact values may be made up"
+  },
+  {
+   "id": "status-01",
+   "source": {
+    "file": "crates/coldplate-proto/testdata/status-firmware-1021.hex",
+    "test": "decodes_the_torque_of_each_fan_from_a_recorded_report + decodes_the_settings_checksum_and_the_counters_from_a_recorded_report",
+    "line": 366,
+    "used_by": [
+     "crates/coldplate-proto/src/octo/status.rs",
+     "crates/coldplate-engine/src/session.rs (before_restart / after_restart)",
+     "crates/coldplate-proto/src/versions.rs",
+     "crates/coldplatectl/src/listen.rs"
+    ]
+   },
+   "kind": "status",
+   "direction": "device-to-host",
+   "transport": "HID input report 0x01, 327 bytes, interrupt IN 0x83, about once a second; no checksum",
+   "whole": true,
+   "hex": "01 00 02 30 39 00 2a 03 e8 00 01 00 65 03 fd 3f f8 00 01 00 00 00 06 32 00 00 10 5c 03 22 c7 ab 02 00 18 00 06 00 05 00 08 00 08 00 06 00 00 00 00 92 c3 ff dc ff de ff df a9 70 5c 55 0c e1 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 c1 00 1a 00 1c 00 00 0b 87 04 c1 00 0c 00 0e 01 de 00 1c 00 0b 87 04 c1 00 03 00 03 01 88 00 07 00 0b 8a 04 c1 00 02 00 02 01 8d 00 04 00 0b 8a 04 c1 00 03 00 03 01 7f 00 07 00 0b 8a 04 c1 00 04 00 04 01 8b 00 09 00 0b 8a 04 c1 00 02 00 02 01 87 00 04 00 0b b8 04 c1 00 00 00 00 03 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 0a ae 00 00 00 00 03 e8 0a ae 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0b b8 00 00 00 00 03 e8 00 00 00 00 00 00 03 e8 27 10 00 00 00 00 03 e8 27 10 00 00 00 00 00 00 00 00 00 00 00 00 27 10 27 10 ff ff",
+   "meaning": "Status report as the device sent it. Fans 1-6 about 30 %, fan 7 (pump) 30.00 % at 800 rpm, fan 8 off. Settings checksum (0x0F) 0x3FF8, uptime 158.6 s, 4188 starts.",
+   "values": {
+    "serial": "12345-00042",
+    "hardware": 1000,
+    "firmware": 1021,
+    "settings_checksum": "0x3FF8",
+    "uptime_deciseconds": 1586,
+    "starts": 4188,
+    "operating_seconds": 52610987,
+    "temperatures_centi_c": [
+     3297,
+     null,
+     null,
+     null
+    ],
+    "software_sensors": "all 0x7FFF",
+    "supply_centivolts": 1217,
+    "total_current_ma": 26,
+    "total_power_centiwatts": 28,
+    "flow": 0,
+    "fans_power_centipercent": [
+     2951,
+     2951,
+     2954,
+     2954,
+     2954,
+     2954,
+     3000,
+     0
+    ],
+    "fans_voltage_centivolts": [
+     1217,
+     1217,
+     1217,
+     1217,
+     1217,
+     1217,
+     1217,
+     0
+    ],
+    "fans_current_ma": [
+     12,
+     3,
+     2,
+     3,
+     4,
+     2,
+     0,
+     0
+    ],
+    "fans_power_centiwatts": [
+     14,
+     3,
+     2,
+     3,
+     4,
+     2,
+     0,
+     0
+    ],
+    "fans_rpm": [
+     478,
+     392,
+     397,
+     383,
+     395,
+     391,
+     800,
+     0
+    ],
+    "fans_torque_centi_ncm": [
+     28,
+     7,
+     4,
+     7,
+     9,
+     4,
+     0,
+     0
+    ],
+    "fans_flags": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "controllers_0xE5": "input 0, output 0, scale 1000 on all ten; controller output [2734,2734,2737,2737,2737,2737,3000,0], strips 10000, 10000",
+    "alarms_now": 0,
+    "alarms_seen": 0,
+    "undocumented_bytes": {
+     "0x01": "00 02",
+     "0x09": "00 01 00 65",
+     "0x11": "00 01 00",
+     "0x20..0x3C": "02 00 18 00 06 00 05 00 08 00 08 00 06 00 00 00 00 92 c3 ff dc ff de ff df a9 70 5c 55",
+     "0x65..0x74": "all 00",
+     "0x135": "00 00",
+     "0x139": "00 00",
+     "0x13D": "00 00 00 00",
+     "0x141": "27 10 27 10",
+     "0x145": "ff ff"
+    }
+   },
+   "simulator_hex": "01 00 02 27 10 00 01 03 e8 00 01 00 65 03 fd 3f f8 00 01 00 00 00 06 32 00 00 10 5c 03 22 c7 ab 02 00 18 00 06 00 05 00 08 00 08 00 06 00 00 00 00 92 c3 ff dc ff de ff df a9 70 5c 55 0c e1 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 c1 00 1a 00 1c 00 00 0b 87 04 c1 00 0c 00 0e 01 de 00 1c 00 0b 87 04 c1 00 03 00 03 01 88 00 07 00 0b 8a 04 c1 00 02 00 02 01 8d 00 04 00 0b 8a 04 c1 00 03 00 03 01 7f 00 07 00 0b 8a 04 c1 00 04 00 04 01 8b 00 09 00 0b 8a 04 c1 00 02 00 02 01 87 00 04 00 0b b8 04 c1 00 00 00 00 03 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 0a ae 00 00 00 00 03 e8 0a ae 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0a b1 00 00 00 00 03 e8 0b b8 00 00 00 00 03 e8 00 00 00 00 00 00 03 e8 27 10 00 00 00 00 03 e8 27 10 00 00 00 00 00 00 00 00 00 00 00 00 27 10 27 10 ff ff",
+   "serial_note": "Bytes 3..6 hold 30 39 00 2a (12345-00042), the placeholder Coldplate put in place of the real serial. simulator_hex has 27 10 00 01 (10000-00001) there; nothing else differs. No checksum covers the serial.",
+   "provenance": "recorded on device",
+   "evidence": "seen (testdata file header; octo-protocol.md, Status report 0x01)"
+  },
+  {
+   "id": "status-02",
+   "source": {
+    "file": "crates/coldplate-proto/testdata/status-after-restart.hex",
+    "test": "a_device_that_started_again_with_other_settings_than_its_profile_is_asked_about (session.rs helper after_restart)",
+    "line": 6966,
+    "used_by": [
+     "crates/coldplate-proto/src/octo/status.rs",
+     "crates/coldplate-engine/src/session.rs (before_restart / after_restart)",
+     "crates/coldplate-proto/src/versions.rs",
+     "crates/coldplatectl/src/listen.rs"
+    ]
+   },
+   "kind": "status",
+   "direction": "device-to-host",
+   "transport": "HID input report 0x01, 327 bytes, interrupt IN 0x83, about once a second; no checksum",
+   "whole": true,
+   "hex": "01 00 02 30 39 00 2a 03 e8 00 01 00 65 03 fd 32 e3 00 01 00 00 00 0b ae 00 00 10 60 03 22 fb 3f 01 00 18 00 05 00 04 00 07 00 07 00 05 00 00 00 00 93 bb ff dd ff de ff df a9 6f 5c 55 0c b6 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 c1 00 18 00 1a 00 00 0a fa 04 c1 00 0c 00 0e 01 ea 00 1b 00 0a fa 04 c1 00 02 00 02 01 8f 00 04 00 0a f7 04 c1 00 02 00 02 01 94 00 04 00 0a f7 04 c1 00 03 00 03 01 88 00 07 00 0a f7 04 c1 00 03 00 03 01 94 00 07 00 0a f7 04 c1 00 02 00 02 01 8e 00 04 00 0b 64 04 c1 00 00 00 00 03 22 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 0a 1c 00 00 00 00 03 e8 0a 1c 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 89 00 00 00 00 03 e8 00 00 00 00 00 00 03 e8 27 10 00 00 00 00 03 e8 27 10 00 00 00 00 00 00 00 00 00 00 00 00 27 10 27 10 ff ff",
+   "meaning": "Status report five minutes after the device started again with the computer: 4192 starts, uptime 299.0 s, settings checksum 0x32E3 (older settings than it had been given and had kept). Pump (fan 7) 29.16 % at 802 rpm.",
+   "values": {
+    "serial": "12345-00042",
+    "hardware": 1000,
+    "firmware": 1021,
+    "settings_checksum": "0x32E3",
+    "uptime_deciseconds": 2990,
+    "starts": 4192,
+    "operating_seconds": 52624191,
+    "temperatures_centi_c": [
+     3254,
+     null,
+     null,
+     null
+    ],
+    "supply_centivolts": 1217,
+    "total_current_ma": 24,
+    "total_power_centiwatts": 26,
+    "flow": 0,
+    "fans_power_centipercent": [
+     2810,
+     2810,
+     2807,
+     2807,
+     2807,
+     2807,
+     2916,
+     0
+    ],
+    "fans_current_ma": [
+     12,
+     2,
+     2,
+     3,
+     3,
+     2,
+     0,
+     0
+    ],
+    "fans_power_centiwatts": [
+     14,
+     2,
+     2,
+     3,
+     3,
+     2,
+     0,
+     0
+    ],
+    "fans_rpm": [
+     490,
+     399,
+     404,
+     392,
+     404,
+     398,
+     802,
+     0
+    ],
+    "fans_torque_centi_ncm": [
+     27,
+     4,
+     4,
+     7,
+     7,
+     4,
+     0,
+     0
+    ],
+    "controllers_0xE5": "input 0, output 0, scale 1000 on all ten; controller output [2588,2588,2585,2585,2585,2585,2697,0], strips 10000, 10000",
+    "undocumented_bytes": {
+     "0x01": "00 02",
+     "0x09": "00 01 00 65",
+     "0x11": "00 01 00",
+     "0x20..0x3C": "01 00 18 00 05 00 04 00 07 00 07 00 05 00 00 00 00 93 bb ff dd ff de ff df a9 6f 5c 55",
+     "0x141": "27 10 27 10",
+     "0x145": "ff ff"
+    }
+   },
+   "simulator_hex": "01 00 02 27 10 00 01 03 e8 00 01 00 65 03 fd 32 e3 00 01 00 00 00 0b ae 00 00 10 60 03 22 fb 3f 01 00 18 00 05 00 04 00 07 00 07 00 05 00 00 00 00 93 bb ff dd ff de ff df a9 6f 5c 55 0c b6 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 c1 00 18 00 1a 00 00 0a fa 04 c1 00 0c 00 0e 01 ea 00 1b 00 0a fa 04 c1 00 02 00 02 01 8f 00 04 00 0a f7 04 c1 00 02 00 02 01 94 00 04 00 0a f7 04 c1 00 03 00 03 01 88 00 07 00 0a f7 04 c1 00 03 00 03 01 94 00 07 00 0a f7 04 c1 00 02 00 02 01 8e 00 04 00 0b 64 04 c1 00 00 00 00 03 22 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 0a 1c 00 00 00 00 03 e8 0a 1c 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 19 00 00 00 00 03 e8 0a 89 00 00 00 00 03 e8 00 00 00 00 00 00 03 e8 27 10 00 00 00 00 03 e8 27 10 00 00 00 00 00 00 00 00 00 00 00 00 27 10 27 10 ff ff",
+   "serial_note": "Bytes 3..6 hold 30 39 00 2a (12345-00042), the placeholder Coldplate put in place of the real serial. simulator_hex has 27 10 00 01 (10000-00001) there; nothing else differs. No checksum covers the serial.",
+   "provenance": "recorded on device",
+   "evidence": "seen (testdata file header; octo-protocol.md, Status report 0x01)"
+  },
+  {
+   "id": "status-alarm-01",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "fan8_alarm_raised_earlier (helper status_with_alarms)",
+    "line": 5837
+   },
+   "kind": "status",
+   "direction": "device-to-host",
+   "transport": "HID input report 0x01",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x137",
+     "hex": "00 00"
+    },
+    {
+     "offset": "0x13B",
+     "hex": "00 80"
+    }
+   ],
+   "base": "a status report of zeros with firmware 1021 at 0x0D (session.rs status_report)",
+   "meaning": "No alarm raised now; the fan 8 speed alarm (bit 7) raised at least once since the start.",
+   "provenance": "made up",
+   "evidence": "layout seen (octo-protocol.md, Status report > Alarms)"
+  },
+  {
+   "id": "status-temps-01",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "status_with_water",
+    "line": 6291
+   },
+   "kind": "status",
+   "direction": "device-to-host",
+   "transport": "HID input report 0x01",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x3D",
+     "hex": "0d 48"
+    },
+    {
+     "offset": "0x3F",
+     "hex": "7f ff"
+    },
+    {
+     "offset": "0x41",
+     "hex": "7f ff"
+    },
+    {
+     "offset": "0x43",
+     "hex": "7f ff"
+    }
+   ],
+   "base": "session.rs status_report(): zeros, 0x00 = 01, firmware 1021 at 0x0D",
+   "meaning": "Temperature sensor 1 reads 34.00 °C (the value used by status_holding); sensors 2-4 not connected (0x7FFF).",
+   "provenance": "made up",
+   "evidence": "layout seen (octo-protocol.md, Status report 0x01)"
+  },
+  {
+   "id": "settings-fan8-preset",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_fan_output_and_mode",
+    "line": 284
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2AE",
+     "hex": "0e 74"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 power preset 37.00 % (3700, 0.01 %). Channel 8 base 0x2AE.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-mode-follow",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "a_fan_mode_writes_back_the_byte_it_was_read_from",
+    "line": 289
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2AD",
+     "hex": "09"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 mode byte (base - 1) = 9: use the settings of fan 7 (3 + 6).",
+   "provenance": "made up",
+   "evidence": "mode 9 seen (octo-protocol.md, Per-channel controller)"
+  },
+  {
+   "id": "settings-fan8-mode-curve",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "a_fan_mode_writes_back_the_byte_it_was_read_from",
+    "line": 289
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2AD",
+     "hex": "02"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 mode = 2, curve, written over the 9. Every byte 0..255 reads back unchanged in Coldplate.",
+   "provenance": "made up",
+   "evidence": "mode 2 seen (octo-protocol.md, Per-channel controller)"
+  },
+  {
+   "id": "settings-fan8-min",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_fan_setup",
+    "line": 300
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x052",
+     "hex": "03 e8"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 minimum power 10.00 %. Setup record 8 at 0x51, +1.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-max",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_fan_setup",
+    "line": 300
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x054",
+     "hex": "23 28"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 maximum power 90.00 %. Setup +3.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-fallback",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_fan_setup",
+    "line": 300
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x056",
+     "hex": "13 88"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 fallback power 50.00 %. Setup +5.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-chart-max",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_fan_setup",
+    "line": 300
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x058",
+     "hex": "08 34"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 maximum speed for the chart, 2100 rpm. Setup +7.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-hold-min",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_fan_setup",
+    "line": 300
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x051",
+     "hex": "01"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 setup flags: bit 0 hold minimum power.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-start-boost",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_fan_setup",
+    "line": 300
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x051",
+     "hex": "02"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 setup flags: bit 1 start boost.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-target",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_temperature_controller",
+    "line": 315
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2B2",
+     "hex": "0d de"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 target temperature 35.50 °C (signed, 0.01 °C). Base +0x04.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-p",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_temperature_controller",
+    "line": 315
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2B4",
+     "hex": "04 d2"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 factor P 1234. Base +0x06.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-i",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_temperature_controller",
+    "line": 315
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2B6",
+     "hex": "03 db"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 factor I 987. Base +0x08.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-d",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_temperature_controller",
+    "line": 315
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2B8",
+     "hex": "00 7b"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 factor D 123. Base +0x0A.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-reset",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_temperature_controller",
+    "line": 315
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2BA",
+     "hex": "00 7d"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 reset time 12.5 s (0.1 s). Base +0x0C.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-hysteresis",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_temperature_controller",
+    "line": 315
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2BC",
+     "hex": "00 32"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 hysteresis 0.50 K (0.01 K). Base +0x0E.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-source-none",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_temperature_controller",
+    "line": 315
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2B0",
+     "hex": "ff ff"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 controller source none (0xFFFF). Base +0x02.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-startup",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_curve",
+    "line": 331
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2C0",
+     "hex": "0a be"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 curve startup temperature 27.50 °C. Base +0x12.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-p1-temp",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_curve",
+    "line": 331
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2C2",
+     "hex": "0a aa"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 curve point 1 temperature 27.30 °C. Base +0x14.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-p1-power",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_curve",
+    "line": 331
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2E2",
+     "hex": "01 5e"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 curve point 1 output 3.50 %. Base +0x34.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-p16-temp",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_curve",
+    "line": 331
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x2E0",
+     "hex": "11 58"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 curve point 16 temperature 44.40 °C. Base +0x14 + 30.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-fan8-p16-power",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_the_curve",
+    "line": 331
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x300",
+     "hex": "26 ac"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Fan 8 curve point 16 output 99.00 %. Base +0x34 + 30.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-sensor2-offset",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_sensors_and_flow",
+    "line": 365
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x00C",
+     "hex": "ff 06"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Temperature sensor 2 offset -2.50 °C (signed, 0.01 °C).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-flow-correction",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_sensors_and_flow",
+    "line": 365
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x008",
+     "hex": "fe 0c"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Flow correction -5.00 % (signed, 0.01 %).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-pulses-10",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "refuses_pulses_and_offsets_outside_the_kernel_drivers_limits",
+    "line": 376
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 0a"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Flow pulses per litre 10, Coldplate's lowest. 9 and 1001 are refused before anything is written.",
+   "provenance": "made up",
+   "evidence": "field seen; limits reported (kernel driver)"
+  },
+  {
+   "id": "settings-pulses-1000",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "refuses_pulses_and_offsets_outside_the_kernel_drivers_limits",
+    "line": 376
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "03 e8"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Flow pulses per litre 1000, Coldplate's highest.",
+   "provenance": "made up",
+   "evidence": "field seen; limits reported (kernel driver)"
+  },
+  {
+   "id": "settings-sensor1-offset-min",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "refuses_pulses_and_offsets_outside_the_kernel_drivers_limits",
+    "line": 376
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x00A",
+     "hex": "fa 24"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Temperature sensor 1 offset -15.00 °C, Coldplate's lowest; ±15.01 refused.",
+   "provenance": "made up",
+   "evidence": "field seen; limits reported (kernel driver)"
+  },
+  {
+   "id": "settings-strips-off",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_rgbpx",
+    "line": 443
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x305",
+     "hex": "00 02"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED strips switched off: flag 0x0002 of the word at 0x305 (inverted switch: set = off).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-led6-first",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_led_controllers",
+    "line": 448
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x466",
+     "hex": "10"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED controller 6 (record 5 at 0x307 + 5*70) first LED = 16 (record +1).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-led12-colour6-value",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_led_controllers",
+    "line": 448
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x64E",
+     "hex": "ff"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED controller 12 (record 11) colour 6 value = 255 (record +69).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-signal-output",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_alarms_and_profile",
+    "line": 468
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x64F",
+     "hex": "02"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Signal output mode 2: on while an alarm is raised.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-alarm-temp1",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_alarms_and_profile",
+    "line": 468
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x650",
+     "hex": "01 00"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Alarm enable: temperature sensor 1 (bit 8 of the word at 0x650).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-alarm-fan2",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_alarms_and_profile",
+    "line": 468
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x650",
+     "hex": "00 02"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Alarm enable: fan 2 speed (bit 1).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-alarm-limit-temp2",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_alarms_and_profile",
+    "line": 468
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x654",
+     "hex": "11 94"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Temperature sensor 2 upper alarm limit 45.00 °C (signed, 0.01 °C).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-alarm-limit-flow",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_alarms_and_profile",
+    "line": 468
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x65A",
+     "hex": "01 90"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Flow lower alarm limit 40.0 l/h (0.1 l/h).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-alarm-flow",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_alarms_and_profile",
+    "line": 468
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x650",
+     "hex": "10 00"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Alarm enable: flow (bit 12).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-profile",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "writes_the_bytes_recorded_for_alarms_and_profile",
+    "line": 468
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x65C",
+     "hex": "02"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Active profile 2.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Settings report 0x03)"
+  },
+  {
+   "id": "settings-alarms-all",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/settings.rs",
+    "test": "a_change_in_an_led_or_alarm_bit_coldplate_does_not_know_is_listed",
+    "line": 409
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x650",
+     "hex": "1f ff"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "Every known alarm switch on: bits 0..12. Bit 13 (20 00) is outside the known settings.",
+   "provenance": "made up",
+   "evidence": "bits 0..9, 12 seen; 10, 11 assumed (octo-protocol.md, Alarms and profile)"
+  },
+  {
+   "id": "settings-alarm-fan8",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "fan8_alarm_raised_earlier",
+    "line": 5837
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x650",
+     "hex": "00 80"
+    }
+   ],
+   "base": "session.rs FakePort settings: zeros, 0x00 = 03, 0x02 = 02, 0x65C = 01, sealed",
+   "meaning": "Alarm enable: fan 8 speed (bit 7), after `alarm.fan8 = 1`.",
+   "provenance": "made up",
+   "evidence": "bit seen (octo-protocol.md, Alarms and profile)"
+  },
+  {
+   "id": "settings-pulses-1-1",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 90"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow 2 (53292), water, > 7 mm: 144 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-1-2",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 94"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow 2 (53292), water, <= 7 mm: 148 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-1-3",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 93"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow 2 (53292), DP Ultra, > 7 mm: 147 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-1-4",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 97"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow 2 (53292), DP Ultra, <= 7 mm: 151 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-2-1",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 a4"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow LT (53291), water, > 7 mm: 164 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-2-2",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 ad"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow LT (53291), water, <= 7 mm: 173 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-2-3",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 a7"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow LT (53291), DP Ultra, > 7 mm: 167 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-2-4",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 b1"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow LT (53291), DP Ultra, <= 7 mm: 177 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-3-1",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 99"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow (53068), water, > 7 mm: 153 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-3-2",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 9f"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow (53068), water, <= 7 mm: 159 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-3-3",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 9d"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow (53068), DP Ultra, > 7 mm: 157 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-3-4",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "00 a3"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor high flow (53068), DP Ultra, <= 7 mm: 163 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-4-1",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "01 00"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 5.6 mm (53061), water, > 7 mm: 256 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-4-2",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "01 00"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 5.6 mm (53061), water, <= 7 mm: 256 pulses per litre. Not selectable in the Windows software (fittings row hidden); repeats the > 7 mm value.",
+   "provenance": "made up (repeats the > 7 mm cell)",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-4-3",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "01 06"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 5.6 mm (53061), DP Ultra, > 7 mm: 262 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-4-4",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "01 06"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 5.6 mm (53061), DP Ultra, <= 7 mm: 262 pulses per litre. Not selectable in the Windows software (fittings row hidden); repeats the > 7 mm value.",
+   "provenance": "made up (repeats the > 7 mm cell)",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-5-1",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "01 fd"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 3.3 mm (53024), water, > 7 mm: 509 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-5-2",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "01 fd"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 3.3 mm (53024), water, <= 7 mm: 509 pulses per litre. Not selectable in the Windows software (fittings row hidden); repeats the > 7 mm value.",
+   "provenance": "made up (repeats the > 7 mm cell)",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-5-3",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "02 0a"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 3.3 mm (53024), DP Ultra, > 7 mm: 522 pulses per litre.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "settings-pulses-5-4",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/flow.rs",
+    "test": "gives_the_pulses_seen_written_for_each_choice",
+    "line": 103
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x006",
+     "hex": "02 0a"
+    }
+   ],
+   "base": "the device's settings with only 0x06..0x07 changed; save 3.83 s later",
+   "meaning": "Flow sensor Digmesa 3.3 mm (53024), DP Ultra, <= 7 mm: 522 pulses per litre. Not selectable in the Windows software (fittings row hidden); repeats the > 7 mm value.",
+   "provenance": "made up (repeats the > 7 mm cell)",
+   "evidence": "seen (octo-protocol.md, Kept on the computer, not by the device)"
+  },
+  {
+   "id": "names-fan8",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/names.rs",
+    "test": "stores_a_name_zero_padded_as_recorded",
+    "line": 255
+   },
+   "kind": "names",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x08, 1013 bytes, SET_REPORT; 42 slots of 24 bytes from 0x003; CRC-16/USB of bytes 1..0x3F2 at 0x3F3..0x3F4",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x0AB",
+     "hex": "48 65 61 64 65 72 20 38 20 78 79 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    }
+   ],
+   "base": "the test's blank names report: zeros, 0x00 = 08, sealed",
+   "meaning": "Slot 7 (fan 8) holds \"Header 8 xy\", zero padded to 24 bytes.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Names report 0x08)"
+  },
+  {
+   "id": "bulk-sw-01",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "builds_the_packet_recorded_for_one_percent_value",
+    "line": 147
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 51 bytes, about once a second",
+   "whole": true,
+   "hex": "04 0d d2 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 62 3e",
+   "meaning": "Software sensor 1 = 35.38 % (3538, unit 5); sensors 2..16 no value (0x7FFF, unit 0). CRC 0x623E over bytes 1..48.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Software sensors: selector 0x04)"
+  },
+  {
+   "id": "bulk-sw-02",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "sends_watts_and_numbers_whole_with_their_units_as_recorded",
+    "line": 163
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": true,
+   "hex": "04 00 7b 00 1a 00 0c 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 7f ff 03 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 a8 09",
+   "meaning": "Sensor 1 = 1.23 °C (123, unit 3); sensor 2 = number 26 (unit 0, whole); sensor 3 = 12 W (unit 7, whole); 4..16 no value. CRC 0xA809.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Software sensors: selector 0x04, unit table)"
+  },
+  {
+   "id": "bulk-sw-03",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "rpm_and_flow_carry_their_unit_bytes_as_recorded",
+    "line": 178
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "00 0c"
+    },
+    {
+     "offset": "3",
+     "hex": "00 7b"
+    },
+    {
+     "offset": "33",
+     "hex": "04"
+    },
+    {
+     "offset": "34",
+     "hex": "06"
+    }
+   ],
+   "base": "the rest as bulk-sw-01: 0x7FFF and unit 0 for the other sensors, CRC over 1..48",
+   "meaning": "Sensor 1 = 12 rpm (unit 4, whole); sensor 2 = 12.3 l/h (123, unit 6, 0.1 l/h).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, unit table)"
+  },
+  {
+   "id": "bulk-sw-04",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "a_value_beyond_either_end_is_sent_as_the_end",
+    "line": 190
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "80 02"
+    },
+    {
+     "offset": "3",
+     "hex": "7f fe"
+    }
+   ],
+   "base": "the rest as bulk-sw-01",
+   "meaning": "Values beyond either end go as the end: -32768 as 0x8002 (-32766), 32767 as 0x7FFE (32766), never as 0x7FFF.",
+   "provenance": "made up",
+   "evidence": "rule seen (octo-protocol.md, 'beyond either end')"
+  },
+  {
+   "id": "sw-value-01",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "09 f6"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 0 °C, scale 2, offset 25.5 sent as 2550, unit 3. seen rule: value x scale + offset",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-02",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "7f fe"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 0 °C, offset 400 sent as 32766, unit 3. clamped to 0x7FFE",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-03",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "80 02"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 0 °C, offset -400 sent as -32766, unit 3. clamped to 0x8002",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-04",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "00 7b"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 0 °C, offset 1.235 sent as 123, unit 3. cut off below 0.01",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-05",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "00 1d"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 0.29 °C sent as 29, unit 3.",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-06",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "ee 53"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value -45.25 °C sent as -4525, unit 3. negative",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-07",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "0d d2"
+    },
+    {
+     "offset": "33",
+     "hex": "05"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 35.38 % sent as 3538, unit 5.",
+   "provenance": "from the Windows software",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-08",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "00 0c"
+    },
+    {
+     "offset": "33",
+     "hex": "07"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 12.34 W sent as 12, unit 7. whole watts",
+   "provenance": "from the Windows software",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-09",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "00 1a"
+    },
+    {
+     "offset": "33",
+     "hex": "00"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 26.00 (no unit) sent as 26, unit 0. whole",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-10",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "00 7b"
+    },
+    {
+     "offset": "33",
+     "hex": "06"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 12.34 l/h sent as 123, unit 6. 0.1 l/h",
+   "provenance": "from the Windows software",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-11",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "1c ec"
+    },
+    {
+     "offset": "33",
+     "hex": "06"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 12.34 l/min sent as 7404, unit 6.",
+   "provenance": "from the Windows software",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-12",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "01 d3"
+    },
+    {
+     "offset": "33",
+     "hex": "06"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 12.34 gal/h sent as 467, unit 6.",
+   "provenance": "from the Windows software",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-13",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "6d 7b"
+    },
+    {
+     "offset": "33",
+     "hex": "06"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 12.34 gal/min sent as 28027, unit 6.",
+   "provenance": "from the Windows software",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-14",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "0e c1"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 100 °F sent as 3777, unit 3. converted to °C",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-15",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "11 5c"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 100 °F, offset 12 sent as 4444, unit 3. offset added in °F before the conversion (112 °F)",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "sw-value-16",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "software_sensors_get_value_times_scale_plus_offset_as_measured",
+    "line": 6162
+   },
+   "kind": "bulk-software-sensors",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, 51 bytes",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "1",
+     "hex": "0a 7d"
+    },
+    {
+     "offset": "33",
+     "hex": "03"
+    }
+   ],
+   "base": "encoded here into the slot of software sensor 1; the test checks only the value and unit, not packet bytes",
+   "meaning": "Host value 300 K sent as 2685, unit 3. Kelvin; the Windows software offers no K source",
+   "provenance": "made up (rule from octo-protocol.md; value the test's own)",
+   "evidence": "the test is named as_measured; octo-protocol.md marks the unit table and fill rules seen, the order of offset and conversion open, and K not offered"
+  },
+  {
+   "id": "bulk-ov-01",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "builds_the_override_packets_as_recorded",
+    "line": 200
+   },
+   "kind": "bulk-overrides",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 63 bytes; blocks of ten words: input offset (1 + 2n), output offset (21 + 2n), scale x 1000 (41 + 2n); CRC at 61",
+   "whole": true,
+   "hex": "0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 18 0a",
+   "meaning": "Neutral overrides on all ten channels: offsets 0, scale 1000. CRC 0x180A.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Overrides: selector 0x0C)"
+  },
+  {
+   "id": "bulk-ov-02",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "builds_the_override_packets_as_recorded",
+    "line": 200
+   },
+   "kind": "bulk-overrides",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 63 bytes; blocks of ten words: input offset (1 + 2n), output offset (21 + 2n), scale x 1000 (41 + 2n); CRC at 61",
+   "whole": true,
+   "hex": "0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 64 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 2c 05",
+   "meaning": "Fan 8 (channel 7) input offset 1.00 K (100). CRC 0x2C05. The test asserts bytes 15..16 and the CRC; the rest follows from bulk-ov-01.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Overrides)"
+  },
+  {
+   "id": "bulk-ov-03",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "builds_the_override_packets_as_recorded",
+    "line": 200
+   },
+   "kind": "bulk-overrides",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 63 bytes; blocks of ten words: input offset (1 + 2n), output offset (21 + 2n), scale x 1000 (41 + 2n); CRC at 61",
+   "whole": true,
+   "hex": "0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 64 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 64 00 00 00 00 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 07 d0 03 e8 03 e8 f7 0d",
+   "meaning": "Fan 8 input offset 1.00 K, output offset 1.00 %, scale 2.000: 100, 100, 2000 in the eighth word of each block. The test asserts bytes 35..36 and 55..56; the CRC here is computed.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, Overrides, channel 7 row)"
+  },
+  {
+   "id": "bulk-ov-04",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/bulk.rs",
+    "test": "the_strips_take_the_last_two_scales_as_recorded",
+    "line": 221
+   },
+   "kind": "bulk-overrides",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 63 bytes; blocks of ten words: input offset (1 + 2n), output offset (21 + 2n), scale x 1000 (41 + 2n); CRC at 61",
+   "whole": true,
+   "hex": "0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 04 d3 03 e8 a1 7a",
+   "meaning": "Strip 1 (channel 8) scale 1.235 (1235). Channel 9 was asked for offsets 100, 100 but strips take the scale only, so its offset words stay 0. CRC computed.",
+   "provenance": "from the Windows software (channel 8); made up (channel 9)",
+   "evidence": "channel 8 seen; channel 9 assumed, never set (octo-protocol.md, Overrides)"
+  },
+  {
+   "id": "bulk-ov-05",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "an_override_is_sent_when_the_device_holds_something_else",
+    "line": 6626
+   },
+   "kind": "bulk-overrides",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 63 bytes; blocks of ten words: input offset (1 + 2n), output offset (21 + 2n), scale x 1000 (41 + 2n); CRC at 61",
+   "whole": true,
+   "hex": "0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 96 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc 18 00 00 00 00 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 04 b0 03 e8 03 e8 1d 22",
+   "meaning": "Fan 8 input offset 1.50 K, output offset -10.00 % (0xFC18, signed), scale 1.200. Test asserts the Override values; bytes built here.",
+   "provenance": "made up",
+   "evidence": "negative offset encoding assumed signed (octo-protocol.md, Status report, 0xE5 rows)"
+  },
+  {
+   "id": "bulk-ov-06",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "a_strip_override_scales_its_brightness_as_recorded",
+    "line": 6782
+   },
+   "kind": "bulk-overrides",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 63 bytes; blocks of ten words: input offset (1 + 2n), output offset (21 + 2n), scale x 1000 (41 + 2n); CRC at 61",
+   "whole": true,
+   "hex": "0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 01 f4 b1 0a",
+   "meaning": "Strip 2 (channel 9) scale 0.500; the offsets 5.0, 5.0 asked for are dropped. Test asserts the Override values; bytes built here.",
+   "provenance": "made up (test name says recorded; the protocol notes say channel 9 was never set)",
+   "evidence": "assumed (octo-protocol.md, Overrides, channel 9)"
+  },
+  {
+   "id": "bulk-ov-07",
+   "source": {
+    "file": "crates/coldplate-engine/src/session.rs",
+    "test": "an_override_from_a_percentage_scales_by_its_share",
+    "line": 6818
+   },
+   "kind": "bulk-overrides",
+   "direction": "host-to-device",
+   "transport": "bulk OUT endpoint 0x02, interface 0, 63 bytes; blocks of ten words: input offset (1 + 2n), output offset (21 + 2n), scale x 1000 (41 + 2n); CRC at 61",
+   "whole": true,
+   "hex": "0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 20 00 00 00 00 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 03 e8 00 d0 00 d0 03 e8 04 f7",
+   "meaning": "All parts follow an input of 20.8 %: fan 8 input 2080, output 2080, scale 208 (a share); strip 1 scale 208. Bytes built here.",
+   "provenance": "made up",
+   "evidence": "rule seen for the Windows software (octo-behaviour.md, Controller override table)"
+  },
+  {
+   "id": "led-rotating-rainbow",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "choosing_an_effect_writes_the_record_recorded_for_it",
+    "line": 980
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 03 00 00 ff ff 0a 0f 00 00 00 64 01 64 00 00 00 64 00 ff 00 32 00 64 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    }
+   ],
+   "meaning": "Rotating rainbow (0x03) chosen on strip 1, LEDs 0..14: flags 0, source none, rising 10 falling 15, speed 0..100 at 1..100, brightness 0..100 at 0..255, speed 50, colour range 100, colour 0 = red (hue 0, 255, 255).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-sound-bars",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "choosing_an_effect_writes_the_record_recorded_for_it",
+    "line": 980
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 15 00 06 00 25 01 01 00 00 00 64 00 ff 00 00 00 64 00 ff 00 00 00 64 00 00 00 01 00 19 00 32 00 4b 00 05 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 ff 00 00 ff ff 00 ff ff ff 02 00 ff ff 05 00 ff ff"
+    }
+   ],
+   "meaning": "Sound bars (0x15) chosen: flags 0x0006 (show bar, show parts), source 0x25 (sound), rising 1 falling 1, speed 0..100 at 0..255, brightness 0..100 at 0..255; parameters lowest 0, highest 100, rotation 0, 1 limit, 25, 50, 75, 5; colours background (hue 0, sat 0, value 5), peak white, red, hue 255, hue 512, hue 1280.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-colour-gradient",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "choosing_an_effect_writes_the_record_recorded_for_it",
+    "line": 980
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 21 00 07 ff ff 0a 0f 00 00 00 64 00 64 00 00 00 64 00 ff 00 00 03 e8 00 00 00 03 00 fa 01 f4 02 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 ff ff 02 00 ff ff 04 00 ff ff 00 80 00 ff"
+    }
+   ],
+   "meaning": "Colour gradient (0x21) chosen: flags 0x0007, source none, 10 and 15, speed 0..100 at 0..100, brightness 0..100 at 0..255; lowest 0, highest 1000, rotation 0, 3 limits 250, 500, 750; colours 000000, 050505 (sat 0, value 5), red, hue 512, hue 1024, white (hue 128, sat 0, value 255).",
+   "provenance": "from the Windows software (per test name); the colour gradient itself is reported by aqdctl",
+   "evidence": "reported (octo-protocol.md, RGBpx: colour gradient from aqdctl)"
+  },
+  {
+   "id": "led-factory-colour-sequence",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_record_reads_back_to_its_own_bytes",
+    "line": 1000
+   },
+   "kind": "settings-led-record",
+   "direction": "device-to-host",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 1e 0f 0b 00 00 ff ff 0f 19 00 00 03 e8 01 64 00 00 03 e8 01 ff 00 1e 00 28 00 01 00 06 00 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 ff 02 ff 01 fb ff ff 05 25 ff ff 00 c5 ff ff 03 f5 ff ff 05 f3 ff ff"
+    }
+   ],
+   "meaning": "Read from the device: colour sequence (0x0B) on LEDs 30..44, rising 15 falling 25, speed 0..1000 at 1..100, brightness 0..1000 at 1..255, parameters 30, 40, 1, 6, 80. Identical to record 2 (and, with strip byte 01, record 8) of fixtures/octo-1021/feature-03.bin.",
+   "provenance": "recorded on device",
+   "evidence": "seen (also in fixtures/octo-1021/feature-03.bin)"
+  },
+  {
+   "id": "led-removed",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_removed_controller_is_left_as_recorded",
+    "line": 1012
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 01 00 00 00 ff ff 0a 0f 00 00 00 64 01 64 00 00 00 64 00 ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    }
+   ],
+   "meaning": "Controller removed on strip 1: first LED 0, 1 LED, effect 0, source none, 10 and 15, speed 0..100 at 1..100, brightness 0..100 at 0..255, all else 0.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-colour-change-add",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_added_and_taken_away_as_recorded",
+    "line": 1039
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 05 00 04 ff ff 0a 0f 00 00 00 64 01 64 00 00 00 64 00 ff 00 28 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff ff 01 00 ff ff 00 00 ff ff 00 00 00 00 00 00 00 00 00 00 00 00"
+    }
+   ],
+   "meaning": "Colour change (0x05, flags 0x0004 fade) chosen, then one colour added: count 2 -> 3; colours red, hue 256, red (the new one; the default had hue 512 there).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-colour-change-remove",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_added_and_taken_away_as_recorded",
+    "line": 1039
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 05 00 04 ff ff 0a 0f 00 00 00 64 01 64 00 00 00 64 00 ff 00 28 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff ff 01 00 ff ff 00 00 ff ff 00 00 ff ff 00 00 ff ff 00 00 ff ff"
+    }
+   ],
+   "meaning": "Colour change filled to 6 colours, then colour 6 taken away: count 5, the six colour slots keep their bytes.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-colour-switch-before",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_limit_is_added_as_recorded",
+    "line": 1059
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 12 40 03 00 00 0a 0f 00 14 00 46 00 ff 00 14 00 46 00 ff 00 01 00 00 00 28 00 32 00 64 00 64 00 64 00 64 00 00 00 00 00 00 00 00 00 00 ff ff 00 ff ff ff 02 00 ff ff 03 00 ff ff 04 00 ff ff 05 00 ff ff"
+    }
+   ],
+   "meaning": "Colour switch (0x12), flags 0x4003 (fade, blink, brightness by source), source 0 (temperature sensor 1), curves 20..70 at 0..255; parameters 1 limit, lowest 0, limits 40, 50, 100, 100, 100, highest 100; colours red, hue 255, 512, 768, 1024, 1280.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-colour-switch-after",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_limit_is_added_as_recorded",
+    "line": 1059
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 12 40 03 00 00 0a 0f 00 14 00 46 00 ff 00 14 00 46 00 ff 00 02 00 00 00 14 00 28 00 64 00 64 00 64 00 64 00 00 00 00 00 00 00 00 00 00 ff ff 00 00 ff ff 00 ff ff ff 03 00 ff ff 04 00 ff ff 05 00 ff ff"
+    }
+   ],
+   "meaning": "The same after adding a limit: 2 limits, 20 (halfway from 0 to 40) in front of 40, the others shift; colours red, red (new), hue 255, then 768, 1024, 1280 kept.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-bar-graph-before",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_limit_is_added_as_recorded",
+    "line": 1059
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 0d 40 a7 00 00 0a 0f 00 00 00 64 00 64 00 00 00 64 00 ff 00 0a 00 50 00 00 00 01 00 28 00 64 00 c8 00 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 ff 00 00 ff ff 00 ff ff ff 02 00 ff ff 05 00 ff ff"
+    }
+   ],
+   "meaning": "Bar graph (0x0D), flags 0x40A7 (fade parts, show bar, show parts, peak, blink, rotation by source), source 0, curves 0..100; lowest 10, highest 80, rotation 0, 1 limit, limits 40, 100, 200; colours background (value 5), peak white, red, hue 255, 512, 1280.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-bar-graph-after",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_limit_is_added_as_recorded",
+    "line": 1059
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +0 (0x307 + 70n)",
+     "hex": "00 00 0f 0d 40 a7 00 00 0a 0f 00 00 00 64 00 64 00 00 00 64 00 ff 00 0a 00 50 00 00 00 02 00 19 00 28 00 c8 00 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 ff 00 00 ff ff 00 00 ff ff 00 ff ff ff 05 00 ff ff"
+    }
+   ],
+   "meaning": "The same after adding a limit: 2 limits, 25 (halfway from 10 to 40) in front of 40, then 200; colours background, peak, red, red (new), hue 255, 1280 kept.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx)"
+  },
+  {
+   "id": "led-gradient-limits",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_gradient_limit_is_added_and_taken_away_as_aqdctl_recorded",
+    "line": 1079
+   },
+   "kind": "settings-led-record",
+   "direction": "host-to-device",
+   "transport": "70-byte LED controller record inside settings report 0x03 at 0x307 + 70n; written whole with the settings report",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +28 (parameters 3..6)",
+     "hex": "00 02 01 84 03 07 03 07"
+    }
+   ],
+   "meaning": "Colour gradient after two limits taken away (1, 750, 750, 750), limit 1 set to 775, then a limit added: count 2, limits 388 (775/2 rounded up), 775, 775. Another add gives 3, 194, 388, 775. Bytes encoded here from the asserted parameters.",
+   "provenance": "reported (aqdctl)",
+   "evidence": "reported (octo-protocol.md, RGBpx colour gradient table)"
+  },
+  {
+   "id": "led-colour-00ff00",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_kept_as_recorded",
+    "line": 1020
+   },
+   "kind": "settings-led-colour",
+   "direction": "host-to-device",
+   "transport": "4 bytes of an LED record at +46 + 4c",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +46 + 4c",
+     "hex": "01 ff ff ff"
+    }
+   ],
+   "meaning": "RGB 00FF00 stored as hue 511, saturation 255, value 255.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx colour row)"
+  },
+  {
+   "id": "led-colour-0000ff",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_kept_as_recorded",
+    "line": 1020
+   },
+   "kind": "settings-led-colour",
+   "direction": "host-to-device",
+   "transport": "4 bytes of an LED record at +46 + 4c",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +46 + 4c",
+     "hex": "03 ff ff ff"
+    }
+   ],
+   "meaning": "RGB 0000FF stored as hue 1023, saturation 255, value 255.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx colour row)"
+  },
+  {
+   "id": "led-colour-ffffff",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_kept_as_recorded",
+    "line": 1020
+   },
+   "kind": "settings-led-colour",
+   "direction": "host-to-device",
+   "transport": "4 bytes of an LED record at +46 + 4c",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +46 + 4c",
+     "hex": "00 00 00 ff"
+    }
+   ],
+   "meaning": "RGB FFFFFF stored as hue 0, saturation 0, value 255.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx colour row)"
+  },
+  {
+   "id": "led-colour-800000",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_kept_as_recorded",
+    "line": 1020
+   },
+   "kind": "settings-led-colour",
+   "direction": "host-to-device",
+   "transport": "4 bytes of an LED record at +46 + 4c",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +46 + 4c",
+     "hex": "00 00 ff 80"
+    }
+   ],
+   "meaning": "RGB 800000 stored as hue 0, saturation 255, value 128.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx colour row)"
+  },
+  {
+   "id": "led-colour-ff8080",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_kept_as_recorded",
+    "line": 1020
+   },
+   "kind": "settings-led-colour",
+   "direction": "host-to-device",
+   "transport": "4 bytes of an LED record at +46 + 4c",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +46 + 4c",
+     "hex": "00 00 7f ff"
+    }
+   ],
+   "meaning": "RGB FF8080 stored as hue 0, saturation 127, value 255.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx colour row)"
+  },
+  {
+   "id": "led-colour-ff00ff",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "colours_are_kept_as_recorded",
+    "line": 1020
+   },
+   "kind": "settings-led-colour",
+   "direction": "host-to-device",
+   "transport": "4 bytes of an LED record at +46 + 4c",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "record +46 + 4c",
+     "hex": "04 ff ff ff"
+    }
+   ],
+   "meaning": "RGB FF00FF stored as hue 1279, saturation 255, value 255.",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx colour row)"
+  },
+  {
+   "id": "brightness-0_0",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_strip_brightness_is_stored_as_recorded",
+    "line": 947
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x304",
+     "hex": "00"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED brightness 0.0 % stored as 0 (percent x 2.55 as a double, rounded half to even).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx 0x304)"
+  },
+  {
+   "id": "brightness-10_0",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_strip_brightness_is_stored_as_recorded",
+    "line": 947
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x304",
+     "hex": "1a"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED brightness 10.0 % stored as 26 (percent x 2.55 as a double, rounded half to even).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx 0x304)"
+  },
+  {
+   "id": "brightness-30_0",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_strip_brightness_is_stored_as_recorded",
+    "line": 947
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x304",
+     "hex": "4c"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED brightness 30.0 % stored as 76 (percent x 2.55 as a double, rounded half to even).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx 0x304)"
+  },
+  {
+   "id": "brightness-50_0",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_strip_brightness_is_stored_as_recorded",
+    "line": 947
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x304",
+     "hex": "7f"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED brightness 50.0 % stored as 127 (percent x 2.55 as a double, rounded half to even).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx 0x304)"
+  },
+  {
+   "id": "brightness-99_5",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_strip_brightness_is_stored_as_recorded",
+    "line": 947
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x304",
+     "hex": "fe"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED brightness 99.5 % stored as 254 (percent x 2.55 as a double, rounded half to even).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx 0x304)"
+  },
+  {
+   "id": "brightness-100_0",
+   "source": {
+    "file": "crates/coldplate-proto/src/octo/rgbpx.rs",
+    "test": "a_strip_brightness_is_stored_as_recorded",
+    "line": 947
+   },
+   "kind": "settings",
+   "direction": "host-to-device",
+   "transport": "HID feature report 0x03, 1631 bytes, SET_REPORT; offsets count from the report ID byte; CRC-16/USB of bytes 1..0x65C at 0x65D..0x65E, big-endian",
+   "whole": false,
+   "fields": [
+    {
+     "offset": "0x304",
+     "hex": "ff"
+    }
+   ],
+   "base": "the test's blank settings report: all 0 except 0x00 = 03 and 0x02 = 02, sealed with the CRC",
+   "meaning": "LED brightness 100.0 % stored as 255 (percent x 2.55 as a double, rounded half to even).",
+   "provenance": "from the Windows software",
+   "evidence": "seen (octo-protocol.md, RGBpx 0x304)"
+  }
+ ]
+}
