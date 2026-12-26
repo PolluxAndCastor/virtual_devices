@@ -7,7 +7,7 @@ These rules cover every virtual device. The OCTO is one example.
 A real OCTO often drives a pump.
 A Coldplate service on your computer drives that real OCTO.
 If the virtual OCTO appears on the same computer's USB, the service could take it instead of the real one.
-The real OCTO would then lose the software sensors the service feeds it, and a pump that follows them would lose its input.
+A real OCTO would then lose the software sensors the service feeds it, and a pump that follows them would lose its input.
 
 ## The simulator never meets the real device
 
@@ -43,7 +43,7 @@ A change to the recorder must keep it that way. `tests/test_recorder.py` checks 
 Its guards keep output 7 and every other channel at the baseline, and read the settings again before each write.
 These limits stay, whatever another program may do: the bench never tests a pump output.
 It assumes the pump is on output 7 and output 8 is unused. If your pump or anything you depend on is on output 8, do not run it.
-Read [the bench guards](../bench/README.md#guards) and [running it on the real OCTO](../bench/README.md#on-the-real-octo) first.
+Read [the bench guards](../bench/README.md#guards) and [running it on a real OCTO](../bench/README.md#on-a-real-octo) first.
 Run it against the virtual OCTO in a guest first ([against the virtual OCTO](../bench/README.md#against-the-virtual-octo)).
 
 ## Serial numbers

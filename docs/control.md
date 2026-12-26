@@ -80,4 +80,4 @@ These commands affect the simulator only.
 
 ## Checking against recordings
 
-To compare the simulator with recordings of the real OCTO, see [Testing](testing.md#offline-replay).
+To compare the simulator with recordings of a real OCTO, see [Testing](testing.md#offline-replay).

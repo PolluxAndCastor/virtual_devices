@@ -1,6 +1,6 @@
 # Open questions
 
-This page lists every fact the simulator needs to act like the real OCTO
+This page lists every fact the simulator needs to act like a real OCTO
 (firmware 1021) that the sources do not give. It is for anyone who wants
 to close a gap with a measurement, or to know how far a simulated
 behaviour can be trusted.
@@ -9,7 +9,7 @@ The questions are grouped by the cheapest way to answer them:
 
 - (a) reading only: status reports, settings and names reads, descriptor
   reads, passive capture with usbmon, the kernel log;
-- (b) writing to the real OCTO;
+- (b) writing to a real OCTO;
 - (c) the Windows software in a VM;
 - (d) a power cut or bench hardware.
 
@@ -21,7 +21,7 @@ Evidence marks are defined in
 [wire.md](wire.md#conventions), [behaviour.md](behaviour.md) and
 [hosts.md](hosts.md#conventions). They include P, B, A, F, D, `desc`,
 `descriptors/`, `in01`, `f03`, `f08` and `lsusb`. R stands for the bench
-runs on the real OCTO of 12 Dec 2026. W stands for the Windows guest runs
+runs on a real OCTO of 12 Dec 2026. W stands for the Windows guest runs
 against both devices.
 
 | Priority | Meaning |
@@ -34,16 +34,16 @@ Contents:
 
 - [Rules for answering](#rules-for-answering)
 - [(a) Answerable by reading only](#a-answerable-by-reading-only)
-- [(b) Answerable only by writing to the real OCTO](#b-answerable-only-by-writing-to-the-real-octo)
+- [(b) Answerable only by writing to a real OCTO](#b-answerable-only-by-writing-to-a-real-octo)
 - [(c) Answerable only with the Windows software in a VM](#c-answerable-only-with-the-windows-software-in-a-vm)
 - [(d) Answerable only with a power cut or bench hardware](#d-answerable-only-with-a-power-cut-or-bench-hardware)
-- [Not to answer on the real OCTO](#not-to-answer-on-the-real-octo)
+- [Not to answer on a real OCTO](#not-to-answer-on-a-real-octo)
 - [Disagreements between spec files](#disagreements-between-spec-files)
 
 ## Rules for answering
 
 These come from [AGENTS.md](../../AGENTS.md) and Coldplate's `AGENTS.md`,
-"Devices". They describe the real OCTO the bench runs used.
+"Devices". They describe a real OCTO the bench runs used.
 
 - Reading is always allowed. Any write needs the device owner's consent. It
   needs a baseline of settings and names first, and a byte-for-byte
@@ -58,7 +58,7 @@ These come from [AGENTS.md](../../AGENTS.md) and Coldplate's `AGENTS.md`,
 - The Coldplate service feeds the pump's software sensors. Only the device
   owner stops or starts it. A test that sends `0x04` or `0x0C` packets while the
   service runs fights it; stop it first or run inside it.
-- No firmware update, no factory reset, on the real OCTO or the simulator.
+- No firmware update, no factory reset, on a real OCTO or the simulator.
 - Alarms only where nothing depends on them; the signal output has nothing
   connected (B:432).
 - Captures and anything with the real serial go in `local/`.
@@ -95,7 +95,7 @@ These come from [AGENTS.md](../../AGENTS.md) and Coldplate's `AGENTS.md`,
 | a26 | bcdDevice against hardware 1000; firmware 1019/1020 differences | Only if the simulator offers other revisions | **open** | Other users' lsusb dumps and status reports in public issues (reported) | 3 |
 | a27 | Which Linux programs read `tempN_offset`, `fan9_pulses`, `pwmN` (a GET_REPORT feature 3 each) | Unexpected feature reads at plug-in | **open** ([hosts.md](hosts.md) 3.4) | usbmon at boot, filter GET_REPORT | 3 |
 
-## (b) Answerable only by writing to the real OCTO
+## (b) Answerable only by writing to a real OCTO
 
 All on output 8 (channel 7) and software sensor 16 unless stated. Save a
 baseline first; restore and save after; read back.
@@ -132,7 +132,7 @@ Only the name of output 8 was editable on the physical device.
 
 | # | Question | Why it matters | Known now | What to record | Prio |
 |---|---|---|---|---|---|
-| c1 | Windows enumeration against the real OCTO: order, wLengths, `0xEE`, MS OS 2.0 request and its 178-byte answer, string 0, device qualifier, SET_IDLE, report descriptor wLength | The simulator must answer each; gives a1 and a5 too | **answered** for the forwarded Windows 11 requests. Same control transfers after masking serial, with some string requests reordered. Guest resets stayed in the bridge (W). | A first plug-in into a fresh Windows VM (no `UsbFlags` entry for `0C70F0110100`), from reset to the first status report | 1 |
+| c1 | Windows enumeration against a real OCTO: order, wLengths, `0xEE`, MS OS 2.0 request and its 178-byte answer, string 0, device qualifier, SET_IDLE, report descriptor wLength | The simulator must answer each; gives a1 and a5 too | **answered** for the forwarded Windows 11 requests. Same control transfers after masking serial, with some string requests reordered. Guest resets stayed in the bridge (W). | A first plug-in into a fresh Windows VM (no `UsbFlags` entry for `0C70F0110100`), from reset to the first status report | 1 |
 | c2 | Which driver takes interface 0: WinUSB through MS OS 2.0, or an INF of the Windows software | Whether the simulator's MS OS 2.0 set is enough | **answered**: WinUSB through MS OS 2.0, no INF (seen, W) | Device Manager or `pnputil /enum-devices /connected /drivers` for `MI_00`; its `DeviceInterfaceGUIDs` registry value | 1 |
 | c3 | When and how often the Windows software reads settings and names; whether it uses `HidD_GetInputReport`; whether it sends the query at start; whether it keeps a bulk IN read pending | Load and timing the simulator must bear | Window startup read settings and names once each on both. Reconnection read names twice. No input GET_REPORT or completed bulk query in these runs. Pending requests remain open (W). | 10 min with the window open, 10 min closed, a start and a close of the window and of its service | 1 |
 | c4 | When its background service writes the default profile | It overwrites the settings | Once of four earlier starts (P:473–477). No automatic write observed in these paired runs with the original profile (W). Trigger open. | Service starts with the device on profile 1, on profile 2, after a settings change elsewhere | 2 |
@@ -165,7 +165,7 @@ fitted to output 8 or to a spare input, never to the pump's circuit.
 | d12 | Factory settings and names | Power-on state of a fresh simulator | Six names seen (P:333); settings never read | A new OCTO out of the box. Never a factory reset | 3 |
 | d13 | Strip brightness and effects | Only the status words matter (b12) | No LEDs (B:377-378) | An RGBpx strip; not needed for USB parity | 3 |
 
-## Not to answer on the real OCTO
+## Not to answer on a real OCTO
 
 - The requests of a firmware update and a factory reset. The simulator
   stalls every request this spec does not list (**assumed**, [hosts.md](hosts.md)

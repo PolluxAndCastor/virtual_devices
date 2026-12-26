@@ -52,8 +52,8 @@ published: `refvm`, `usbmon` and `fake`.
 | `W8` | Microsoft USB team blog, "USB 2.1, 2.0, 1.1 device enumeration changes in Windows 8" |
 | `MSOS` | Microsoft Learn, "Microsoft OS Descriptors for USB Devices" and the MS OS 2.0 specification |
 | `W` | [windows-guest.md](../windows-guest.md): Windows 11 with the physical and virtual devices, 12 Dec 2026 |
-| `R:b1` and the like | bench runs on the real OCTO, 12 Dec 2026, by test; reports in `local/bench/` (not published) |
-| `descriptors/` | `fixtures/octo-1021/descriptors/`: descriptors read from the real OCTO on 9 Dec 2026 |
+| `R:b1` and the like | bench runs on a real OCTO, 12 Dec 2026, by test; reports in `local/bench/` (not published) |
+| `descriptors/` | `fixtures/octo-1021/descriptors/`: descriptors read from a real OCTO on 9 Dec 2026 |
 
 Linux and QEMU sources were read from their `master` branches on
 2026-12-09. Functions are named, not lines, as lines drift. The two
@@ -210,7 +210,7 @@ node is open (decoded: `hidraw_open` calls `hid_hw_open`).
 Any other user-space program may send standard requests at any time. For
 example, `lsusb -v` read the strings, the BOS and GET_STATUS (seen: lsusb
 shows them). It showed no device qualifier; that the device stalls it is **assumed**.
-The kernel also asked the real OCTO for it at each plug-in (#7a). A "not
+The kernel also asked a real OCTO for it at each plug-in (#7a). A "not
 running at top speed" line in the kernel log would mean it answered.
 
 ## 4. Coldplate
@@ -363,7 +363,7 @@ fake:704-783, fake:827-835). Details are in
 
 ### 5.1 What was recorded
 
-The reference VM got the real OCTO through QEMU USB passthrough with a
+The reference VM got a real OCTO through QEMU USB passthrough with a
 usbmon-format pcap (`refvm:1-7`, usbmon:1-6). The run named each transfer
 and checked writes against the known ones:
 

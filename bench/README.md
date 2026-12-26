@@ -1,4 +1,4 @@
-# Bench: write tests on the real OCTO's output 8
+# Bench: write tests on a real OCTO's output 8
 
 This folder holds the tools that check the simulator against a real OCTO with firmware 1021.
 It is for people who extend the simulator's evidence, and it needs care: one tool writes to real hardware.
@@ -12,7 +12,7 @@ It is for people who extend the simulator's evidence, and it needs care: one too
 - [Guards](#guards)
 - [Aborts](#aborts)
 - [Restore](#restore)
-- [On the real OCTO](#on-the-real-octo)
+- [On a real OCTO](#on-a-real-octo)
 - [Against the virtual OCTO](#against-the-virtual-octo)
 
 ## What the bench writes
@@ -30,7 +30,7 @@ It is for people who extend the simulator's evidence, and it needs care: one too
 
 The spacing comes from bench run b6 on 12 December 2026 (R:b6).
 Two settings writes went 56 ms apart, and the OCTO took both.
-During the second close pair of writes the real OCTO stopped answering feature requests.
+During the second close pair of writes a real OCTO stopped answering feature requests.
 The Coldplate service was also reading. A USB replug restored access. The cause is open.
 
 Run against the simulator in a guest first ([Against the virtual OCTO](#against-the-virtual-octo)).
@@ -279,7 +279,7 @@ lists every byte left.
 `--tests` explicitly selects the named tests' fields when recovering
 without a pending journal.
 
-## On the real OCTO
+## On a real OCTO
 
 - Get the device owner's approval before writing. Confirm output 8 is unused
   and nothing follows it. Do not stop a running Coldplate service. If the

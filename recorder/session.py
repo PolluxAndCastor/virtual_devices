@@ -119,9 +119,9 @@ def commands(bridge):
 
 
 def ready(screen, folder, say):
-    """Open the software and its device pages. Presses the software's own Activate button once."""
+    """Open the software and its device pages."""
     screen.launch()
-    walker, activated = None, False
+    walker = None
     for attempt in range(40):
         time.sleep(3)
         try:
@@ -147,12 +147,6 @@ def ready(screen, folder, say):
             continue
         if pages:
             return name, pages
-        button = next((t for t in words(walker.rows) if t["name"].strip().lower() == "activate"), None)
-        if button and not activated:
-            say("the software activates the device online")
-            screen.click(*middle(button["box"]))
-            activated = True
-            time.sleep(8)
     screen.picture("locked")
     return "", []
 

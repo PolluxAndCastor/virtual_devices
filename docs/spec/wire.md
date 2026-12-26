@@ -44,8 +44,8 @@ and files in this repository:
 | `checksum.rs:n` | Coldplate `crates/coldplate-proto/src/checksum.rs` |
 | `dev/octo.rs:n`, `hidraw.rs:n`, `usbfs.rs:n` | Coldplate `crates/coldplate-device/src/<file>` |
 | `desc`, `rdesc`, `in01`, `f03`, `f08`, `lsusb`, `probe`, `uevent` | `fixtures/octo-1021/` files `usb-descriptors.bin`, `hid-report-descriptor-hidraw5.bin`, `input-01.bin`, `feature-03.bin`, `feature-08.bin`, `lsusb-v.txt`, `probe.txt`, `uevent-hidraw5.txt` |
-| `descriptors/` | `fixtures/octo-1021/descriptors/`: descriptors read from the real OCTO on 9 Dec 2026 |
-| `R:b1` and the like | bench runs on the real OCTO, 12 Dec 2026, by test; reports in `local/bench/` (not published) |
+| `descriptors/` | `fixtures/octo-1021/descriptors/`: descriptors read from a real OCTO on 9 Dec 2026 |
+| `R:b1` and the like | bench runs on a real OCTO, 12 Dec 2026, by test; reports in `local/bench/` (not published) |
 | `W` | [windows-guest.md](../windows-guest.md), Windows 11 with the physical and virtual OCTO in separate guests |
 
 - Report fields are big-endian (P:23). USB descriptor fields are

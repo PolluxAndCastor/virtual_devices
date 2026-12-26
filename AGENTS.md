@@ -21,7 +21,7 @@ The recorder gives one real device to a VM that holds no virtual one. It
 only reads the device. Keep it that way: nothing a guest sends may reach
 the device.
 
-## The real OCTO
+## A real OCTO
 
 The rules of Coldplate's `AGENTS.md` under "Devices" hold here too:
 

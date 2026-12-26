@@ -55,7 +55,7 @@ Contents:
 | D | `Coldplate/crates/coldplate-ui/src/demo.rs`, line numbers |
 | S | `Coldplate/crates/coldplate-proto/src/octo/setting.rs` and `bulk.rs`, line numbers |
 | X | `fixtures/octo-1021/` in this repository: `input-01.bin` (status), `feature-03.bin` (settings), `probe.txt` |
-| R | bench runs on the real OCTO, 12 Dec 2026, firmware 1021, output 8 only; cited by test, as R:b1. Reports in `local/bench/` (not published) |
+| R | bench runs on a real OCTO, 12 Dec 2026, firmware 1021, output 8 only; cited by test, as R:b1. Reports in `local/bench/` (not published) |
 | R:e | runs of 22 Dec 2026 on outputs 1 to 7 of the same OCTO, through the Coldplate service, settings restored byte for byte. Samples in `fixtures/golden/attached-1021.json` |
 | W | [windows-guest.md](../windows-guest.md): the Windows software in a Windows guest, against the simulator |
 

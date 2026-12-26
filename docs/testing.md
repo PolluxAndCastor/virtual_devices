@@ -1,6 +1,6 @@
 # Testing
 
-This page shows how to run the tests and check the simulator against recordings of the real OCTO.
+This page shows how to run the tests and check the simulator against recordings of a real OCTO.
 
 See [the lab](lab.md) for the catalogue check against Coldplate and the
 disposable Linux guest. The [comparison tests](../vm/comparison/README.md)
@@ -20,7 +20,7 @@ If the folder has reactions, that also sends every recorded write at its recorde
 
 `tests/test_reactions.py` does so with the made-up folder in `tests/vectors/reactions/`.
 `tests/test_fit.py` checks [the fitted numbers](models.md#fitted-numbers). `tests/golden.py` turns the recordings of
-the owner's OCTO 1021 into a folder with reactions for it, in a temporary folder. What was not recorded then, such as
+an OCTO 1021 into a folder with reactions for it, in a temporary folder. What was not recorded then, such as
 outputs 1 to 7 while output 8 was tested, comes from the virtual OCTO and proves nothing.
 The QUADRO and the D5 NEXT in that test are virtual devices with known numbers, which have to come back.
 

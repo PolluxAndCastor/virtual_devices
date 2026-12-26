@@ -4,7 +4,7 @@ This page shows how to give the virtual OCTO to a throwaway Fedora guest, over u
 
 `vm/linux_guest.py` runs the guest as the user, without root or libvirt.
 Its files live in `local/vm/`.
-The guest never gets the real OCTO: no USB device of the host is passed to it.
+The guest never gets a real OCTO: no USB device of the host is passed to it.
 
 To run the Coldplate window against the service in this guest, see [Coldplate window on the virtual OCTO](linux-window.md).
 It checks real GUI edits and compares Windows recordings.

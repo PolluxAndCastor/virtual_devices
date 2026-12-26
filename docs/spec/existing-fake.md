@@ -41,7 +41,7 @@ FAKE, CHECK, LIB, F01, F02 and ISO live in Coldplate's unpublished test kit.
 | BEH | `Coldplate/docs/devices/octo-behaviour.md` |
 | FW | `Coldplate/crates/coldplate-ui/src/firmware.rs` (the `--demo` model) |
 | FIX | `fixtures/octo-1021/` in this repository (serial already replaced) |
-| R | bench runs on the real OCTO, 12 Dec 2026, by test, as R:b1; reports in `local/bench/` (not published) |
+| R | bench runs on a real OCTO, 12 Dec 2026, by test, as R:b1; reports in `local/bench/` (not published) |
 
 A number after a short name is a line, as `FAKE 412`.
 

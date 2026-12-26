@@ -1,4 +1,4 @@
-"""The six fans on the owner's OCTO, measured on outputs 1 to 6 (docs/fidelity.md, R:e1 to R:e4)."""
+"""The six fans on an OCTO, measured on outputs 1 to 6 (docs/fidelity.md, R:e1 to R:e4)."""
 
 from dataclasses import dataclass
 

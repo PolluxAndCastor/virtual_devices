@@ -868,7 +868,7 @@ All seen. After SeaBIOS, in this order:
 | 24 | control | GET_DESCRIPTOR HID report (`requesttype` 0x81, value 0x2200, index 1, 60) | 60 bytes |
 | 25 | `start_interrupt_receiving` 0x83 | | status 0 |
 
-SET_ADDRESS never reached us. What the real OCTO answers to the device
+SET_ADDRESS never reached us. What a real OCTO answers to the device
 qualifier request and to SET_IDLE is a device question. (open)
 
 ## Byte-level handshake (64-bit ids)

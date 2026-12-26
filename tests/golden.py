@@ -1,4 +1,4 @@
-"""The recordings of the owner's OCTO 1021 in `fixtures/golden/` as recorded folders with reactions.
+"""The recordings of an OCTO 1021 in `fixtures/golden/` as recorded folders with reactions.
 
 What was recorded there is in the status reports: speeds, currents and flags of outputs 1 to 7 on 22 December 2026,
 and on 12 December 2026 the rules on output 8 without a fan, then a spare fan on it. All else in the reports comes

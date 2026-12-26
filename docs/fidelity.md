@@ -22,7 +22,7 @@ It is for anyone who needs to know how far a result on the simulator holds for a
 
 The marks are those of [the behaviour spec](spec/behaviour.md): **seen**, **measured**, **reported**, **decoded**, **assumed**, **open**.
 The codes B, P, A, F, D, S, X, R and W are the sources named there.
-R stands for the bench runs on the real OCTO of 12 Dec 2026, by test.
+R stands for the bench runs on a real OCTO of 12 Dec 2026, by test.
 R:e1 to R:e5 are the runs of 22 Dec 2026 on six fans and a D5 pump: rising steps, falling steps, single changes, long holds, start boost.
 [Bench replay](../bench/README.md#offline-replay) says what they hold.
 W stands for the paired Windows guest runs and the simulator-only tests.

@@ -1,4 +1,4 @@
-"""The EK-Loop D5 G3 PWM pump on the owner's OCTO, measured on output 7 (docs/fidelity.md, R:e1 to R:e4).
+"""The EK-Loop D5 G3 PWM pump on an OCTO, measured on output 7 (docs/fidelity.md, R:e1 to R:e4).
 
 The pump has its own supply. Without a PWM signal, at 0 % on the OCTO, it runs at full speed.
 """

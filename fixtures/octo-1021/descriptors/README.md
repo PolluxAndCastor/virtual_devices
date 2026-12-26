@@ -1,4 +1,4 @@
-# Descriptors read from the real OCTO
+# Descriptors read from a real OCTO
 
 This folder holds the endpoint 0 answers the simulator serves, as read from a real OCTO.
 The table lists each file with the request that read it.

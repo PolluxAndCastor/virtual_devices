@@ -4,6 +4,10 @@ Test [Coldplate](https://github.com/sknowledge1/Coldplate) with one virtual Aqua
 device or a whole cooling loop. Mix models, add a second controller, interrupt a save
 or reconnect one device while the others keep running.
 
+> [!IMPORTANT]
+> **[Independent](#independent) and community-made:** not made or
+> supported by Aqua Computer GmbH & Co. KG.
+
 **[Recording coverage and what would help](docs/coverage.md)** · [Record your device](docs/recording.md)
 
 ![Coldplate logo beside the words Virtual Devices](docs/devices.png)
@@ -76,5 +80,12 @@ The recorder only reads. The collector can also test how a device reacts, on Lin
   [compare Windows and Coldplate edits](vm/comparison/README.md) from isolated guests.
 - [All documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [GPL-3.0](LICENSE)
 
-Coldplate is independent Linux fan and pump control for compatible Aqua Computer hardware.
-Neither project is affiliated with or endorsed by Aqua Computer.
+## Independent
+
+virtual_devices is not made, endorsed, sponsored or supported by Aqua Computer
+GmbH & Co. KG. Ask [here](https://github.com/sknowledge1/virtual_devices/issues),
+not their support. If you hold rights in something that shouldn't be here,
+open an issue too; it will be dealt with promptly.
+
+Coldplate is independent Linux fan and pump control for compatible Aqua Computer
+hardware. It is not made or supported by Aqua Computer GmbH & Co. KG either.

@@ -56,7 +56,7 @@ This page lists every document in virtual_devices and what you find in each.
 | [Testing](testing.md) | Unit tests, integration tests, offline replay, where large files go |
 | [Bench](../bench/README.md) | Write tests on a real OCTO's output 8, their guards, and the offline replay |
 | [Golden byte vectors](spec/golden.md) | The byte vectors from Coldplate's tests and how well each is known |
-| [Descriptors read from the real OCTO](../fixtures/octo-1021/descriptors/README.md) | The descriptor dump, with the request behind each file |
+| [Descriptors read from a real OCTO](../fixtures/octo-1021/descriptors/README.md) | The descriptor dump, with the request behind each file |
 | [The existing fake OCTO: an audit](spec/existing-fake.md) | What Coldplate's older fake OCTO did, and what this simulator keeps or changes |
 
 ## Contributing

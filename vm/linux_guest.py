@@ -9,7 +9,7 @@
   vm/linux_guest.py stop               power the guest off and drop its overlay
 
 The guest reaches this computer as 10.0.2.2, so `usbip attach -r 10.0.2.2 -b BUSID` inside it takes
-the virtual OCTO from a USB/IP server here. The guest never gets the real OCTO: no USB device of this
+the virtual OCTO from a USB/IP server here. The guest never gets a real OCTO: no USB device of this
 computer is passed to it. coldplatectl from local/vm/coldplate (an extracted AppImage) is at
 /opt/coldplate/coldplatectl inside.
 """

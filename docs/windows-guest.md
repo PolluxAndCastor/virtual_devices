@@ -99,7 +99,7 @@ Windows read, in this order:
 
 - It asked for no string `0xEE`: with an MS OS 2.0 set in the BOS,
   Windows skips the MS OS 1.0 request.
-- The device qualifier stalled, as on the real OCTO. Windows carried on.
+- The device qualifier stalled, as on a real OCTO. Windows carried on.
 - Interface 0 got `winusb.inf` through the compatible ID
   `USB\MS_COMP_WINUSB`, with `DeviceInterfaceGUIDs`
   `{99c4bbb0-e925-4397-afee-981cd0702166}`. Interface 1 got the HID class

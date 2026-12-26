@@ -54,7 +54,7 @@ class Folder(unittest.TestCase):
 
 
 class GoldenTest(Folder):
-    """The owner's OCTO 1021: six fans, a pump with its own supply, and the rules on output 8."""
+    """An OCTO 1021: six fans, a pump with its own supply, and the rules on output 8."""
 
     @classmethod
     def record(cls, root):

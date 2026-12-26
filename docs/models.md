@@ -135,8 +135,8 @@ D5 NEXT whose folder has reactions.
 |---|---|
 | Settled speed and current at each power, start and stop power, and the share of a change that the shown speed takes on each second | **Measured** in the steps and holds tests of the recording |
 | Speed of a pump at 0 % | **Measured** in the pump-stop test, if its owner agreed to it |
-| Run-up and run-down | Fitted to the steps, holds and boost tests. The search starts from the owner's fans and pump, and the report says which number the tests hardly show |
-| Short kick at the start, and how fast the current follows | **Assumed** to be those of the owner's fans |
+| Run-up and run-down | Fitted to the steps, holds and boost tests. The search starts from the measured fans and pump, and the report says which number the tests hardly show |
+| Short kick at the start, and how fast the current follows | **Assumed** to be those of the measured fans |
 | Speed at 0 % where the tests did not show it | **Assumed**: full speed for a pump with its own supply, else a stop |
 | Control rules | Those of OCTO firmware 1021. The report names each one that the recording contradicts |
 
@@ -150,7 +150,7 @@ error of 147 rpm.
 answer. After any other one the power, speed, current and flags in the status come from the model, all else
 from the recorded reports. A rule that the report names as different still runs as on the OCTO.
 
-The recordings of the owner's OCTO 1021 in `fixtures/golden/` check the method. The settled speeds come out 1.2 to 2.7 rpm
+The recordings of an OCTO 1021 in `fixtures/golden/` check the method. The settled speeds come out 1.2 to 2.7 rpm
 from those of `virtual_fan` and `virtual_d5` on average and at most 24 rpm. Start and stop power, reading lag and
 the kind of each output are the same. For the jumps the errors in rpm are:
 
