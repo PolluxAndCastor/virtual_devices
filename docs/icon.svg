@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
+  <title>Virtual Devices</title>
+  <!-- Stacked windows based on Coldplate's copper Flow Window. -->
+  <path fill="#81B7B5" d="M8 6L13 1H25L31 7V19L26 24V13L19 6Z"/>
+  <path fill="#D88E61" d="M7 8H18L24 14V25L18 31H7L1 25V14Z"/>
+  <path fill="#283B3D" d="M8.5 12H16.5L20 15.5V23.5L16.5 27H8.5L5 23.5V15.5Z"/>
+  <path fill="#81B7B5" d="M5 19.5C6.5 19.5 7.5 17.6 9 17.6C11.5 17.6 14 21.4 16.5 21.4C18 21.4 18.5 19.5 20 19.5V23.5L16.5 27H8.5L5 23.5Z"/>
+</svg>
