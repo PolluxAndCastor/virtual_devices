@@ -10,7 +10,7 @@ or reconnect one device while the others keep running.
 
 **[Recording coverage and what would help](docs/coverage.md)** · [Record your device](docs/recording.md)
 
-![Coldplate logo beside the words Virtual Devices](docs/devices.png)
+![Virtual Devices with its stacked flow window logo](docs/devices.png)
 
 | Category | Virtual device profiles |
 |---|---|
