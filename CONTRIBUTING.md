@@ -60,13 +60,13 @@ For anything else about a device, open an issue in [Coldplate's issues](https://
 This step is the maintainer's. First look at the list of files in the pull request.
 CI does not check that every file in `fixtures/` and `setups/` belongs there.
 
-If the CI summary has the notice, list the recordings in the catalogue before you merge:
+If the CI summary has the notice, update the catalogue and README counts before merging.
 
 ```sh
 gh pr checkout <number>
 git pull --no-rebase --no-edit origin main
 python3 -m virtual_devices coverage --write
-git commit -m "Coverage: the new recordings are listed" docs/coverage.md
+git commit -m "Coverage: the new recordings are listed" docs/coverage.md README.md
 git push
 ```
 

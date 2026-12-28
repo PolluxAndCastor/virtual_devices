@@ -2,6 +2,19 @@
 
 # Simulate Aqua Computer USB devices
 
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](#quick-start)
+[![simulator: standard library only](https://img.shields.io/badge/simulator-standard%20library%20only-008578)](#quick-start)
+[![simulator tests](https://img.shields.io/github/actions/workflow/status/sknowledge1/virtual_devices/tests.yml?branch=main&label=simulator%20tests)](https://github.com/sknowledge1/virtual_devices/actions/workflows/tests.yml)
+
+[![quick start: no hardware needed](https://img.shields.io/badge/quick%20start-no%20hardware%20needed-008578)](#quick-start)
+[![quick start: no VM required](https://img.shields.io/badge/quick%20start-no%20VM%20required-success)](#quick-start)
+[![replay: offline](https://img.shields.io/badge/replay-offline-008578)](#quick-start)
+
+[![device profiles: 20](https://img.shields.io/badge/device%20profiles-20-blue)](#device-profiles)
+[![recorded units: 11](https://img.shields.io/badge/recorded%20units-11-7952b3)](docs/coverage.md)
+[![Coldplate: ecosystem](https://img.shields.io/badge/Coldplate-ecosystem-7952b3)](https://github.com/sknowledge1/Coldplate)
+[![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
+
 Test [Coldplate](https://github.com/sknowledge1/Coldplate), Linux software for
 fan and pump control, without touching the hardware that cools your PC.
 Give a virtual machine (VM) one USB device or a whole cooling loop.

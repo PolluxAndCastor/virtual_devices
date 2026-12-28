@@ -85,6 +85,15 @@ class Catalogue(unittest.TestCase):
         self.copy("octo-1021")
         self.assertIn("Earlier OCTO evidence", coverage.generate(self.root))
 
+    def test_readme_counts_change_together_with_their_alt_text(self):
+        readme = (coverage.DOCUMENT.parent.parent / "README.md").read_text(encoding="utf-8")
+        updated = coverage.refresh_badges(readme, 123, 456)
+        self.assertIn("device profiles: 123](https://img.shields.io/badge/device%20profiles-123-", updated)
+        self.assertIn("recorded units: 456](https://img.shields.io/badge/recorded%20units-456-", updated)
+        self.assertEqual(coverage.refresh_badges(updated, 123, 456), updated)
+        with self.assertRaises(ValueError):
+            coverage.refresh_badges("", 1, 2)
+
     def test_write_verify_and_stale_detection(self):
         path = self.root / "catalogue.md"
         with contextlib.redirect_stdout(io.StringIO()):
