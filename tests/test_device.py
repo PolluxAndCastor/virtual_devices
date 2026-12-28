@@ -108,27 +108,27 @@ class DeviceCase(unittest.TestCase):
 
 
 class Enumeration(DeviceCase):
-    def test_linux_plug_in_as_hosts_md_3(self):
+    def test_linux_plug_in_as_in_usb_md(self):
         clock, device, host = self.make()
         descriptors = fixture("usb-descriptors.bin")
-        self.assertEqual(host.get(0x80, 6, 0x0100, 0, 64).data, descriptors[:18], "hosts.md #2, desc")
-        self.assertEqual(host.get(0x80, 6, 0x0100, 0, 18).data, descriptors[:18], "hosts.md #5, desc")
-        self.assertEqual(host.get(0x80, 6, 0x0F00, 0, 5).data, fixture("descriptors/bos.bin")[:5], "hosts.md #6")
-        self.assertEqual(host.get(0x80, 6, 0x0F00, 0, 33).data, fixture("descriptors/bos.bin"), "hosts.md #7")
+        self.assertEqual(host.get(0x80, 6, 0x0100, 0, 64).data, descriptors[:18], "docs/usb.md, Linux, desc")
+        self.assertEqual(host.get(0x80, 6, 0x0100, 0, 18).data, descriptors[:18], "docs/usb.md, Linux, desc")
+        self.assertEqual(host.get(0x80, 6, 0x0F00, 0, 5).data, fixture("descriptors/bos.bin")[:5], "docs/usb.md, Linux")
+        self.assertEqual(host.get(0x80, 6, 0x0F00, 0, 33).data, fixture("descriptors/bos.bin"), "docs/usb.md, Linux")
         for _ in range(3):
-            self.assertEqual(host.get(0x80, 6, 0x0600, 0, 10).kind, STALL, "hosts.md #7a, descriptors/README")
-        self.assertEqual(host.get(0x80, 6, 0x0200, 0, 9).data, descriptors[18:27], "hosts.md #8")
-        self.assertEqual(host.get(0x80, 6, 0x0200, 0, 65).data, descriptors[18:83], "hosts.md #9")
+            self.assertEqual(host.get(0x80, 6, 0x0600, 0, 10).kind, STALL, "docs/usb.md, Linux, descriptors/README")
+        self.assertEqual(host.get(0x80, 6, 0x0200, 0, 9).data, descriptors[18:27], "docs/usb.md, Linux")
+        self.assertEqual(host.get(0x80, 6, 0x0200, 0, 65).data, descriptors[18:83], "docs/usb.md, Linux")
         self.assertEqual(host.get(0x80, 6, 0x0300, 0, 255).data, fixture("descriptors/string0.bin"))
         self.assertEqual(host.get(0x80, 6, 0x0302, 0x0409, 255).data, fixture("descriptors/string2.bin"))
         self.assertEqual(host.get(0x80, 6, 0x0301, 0x0409, 255).data, fixture("descriptors/string1.bin"))
         self.assertEqual(host.get(0x80, 6, 0x0303, 0x0409, 255).data, b"\x18\x03" + "10000-00001".encode("utf-16-le"))
-        self.assertEqual(host.get(0x00, 9, 1, 0, 0).kind, OK, "hosts.md #14")
-        self.assertEqual(host.get(0x21, 0x0A, 0, 1, 0).kind, OK, "hosts.md #15")
+        self.assertEqual(host.get(0x00, 9, 1, 0, 0).kind, OK, "docs/usb.md, Linux")
+        self.assertEqual(host.get(0x21, 0x0A, 0, 1, 0).kind, OK, "docs/usb.md, Linux")
         self.assertEqual(host.get(0x81, 6, 0x2200, 1, 60).data, fixture("hid-report-descriptor-hidraw5.bin"))
         self.assertEqual(device.get_configuration(), 1)
 
-    def test_windows_requests_as_hosts_md_5(self):
+    def test_windows_requests_as_in_usb_md(self):
         clock, device, host = self.make()
         self.assertEqual(host.get(0x80, 6, 0x03EE, 0, 0x12).data, fixture("descriptors/string0xEE.bin")[:0x12])
         self.assertEqual(host.get(0xC0, 7, 0, 7, 178).data, fixture("descriptors/msos20.bin"))
@@ -168,17 +168,17 @@ class StatusReports(DeviceCase):
         self.assertEqual([len(p) for p in packets], [64, 64, 64, 64, 64, 7])
         report = b"".join(packets)
         self.assertEqual(report[0], 0x01)
-        self.assertEqual(report[3:7], bytes.fromhex("27100001"), "wire.md 5: serial halves")
+        self.assertEqual(report[3:7], bytes.fromhex("27100001"), "fidelity.md, USB identity: serial halves")
         self.assertEqual(u16(report, 0x07), 1000)
         self.assertEqual(u16(report, 0x0D), 1021)
-        self.assertEqual(u16(report, 0x0F), 0x119C, "wire.md 5.5: dump settings checksum")
+        self.assertEqual(u16(report, 0x0F), 0x119C, "fidelity.md, Settings, save and power: dump settings checksum")
         self.assertEqual(u32(report, 0x14), 10)
         dumped = fixture("input-01.bin")
-        self.assertEqual(report[0x20], dumped[0x20], "wire.md 5.4: replayed")
-        self.assertEqual(report[0x33:0x3D], dumped[0x33:0x3D], "wire.md 5.4: replayed")
+        self.assertEqual(report[0x20], dumped[0x20], "fidelity.md, Status bytes: replayed")
+        self.assertEqual(report[0x33:0x3D], dumped[0x33:0x3D], "fidelity.md, Status bytes: replayed")
         halves = [u16(report, 0x21 + 2 * n) for n in range(8)]
         currents = [u16(report, base + 4) for base in (0x7D, 0x8A, 0x97, 0xA4, 0xB1, 0xBE, 0xCB, 0xD8)]
-        self.assertEqual([h // 2 for h in halves], currents, "wire.md 5.4: words follow fan current")
+        self.assertEqual([h // 2 for h in halves], currents, "fidelity.md, Status bytes: words follow fan current")
         self.assertIsNone(device.interrupt_in(0x83, 64))
 
     def test_current_words_follow_the_fans_and_drop_to_0_with_them(self):
@@ -272,7 +272,7 @@ class Reports(DeviceCase):
         clock.advance(200)
         self.assertEqual(device.control(GET_SETTINGS).data, written)
         clock.advance(800)
-        self.assertEqual(u16(host.status(), 0x0F), 0x119C, "wire.md 5.5: checksum before the write")
+        self.assertEqual(u16(host.status(), 0x0F), 0x119C, "fidelity.md, Settings, save and power: checksum before the write")
         clock.advance(2800)
         self.assertEqual(device.control(SAVE_OUTPUT, vector("save-01")).kind, OK)
         clock.advance(1000)
@@ -338,7 +338,7 @@ class Bulk(DeviceCase):
         reply = device.bulk_out(0x02, vector("query-01"))
         self.assertEqual((reply.kind, reply.actual), (OK, 2))
         self.assertEqual(host.ready, [0x81])
-        self.assertEqual(device.bulk_in(0x81, 64).data, bytes.fromhex("642710000103e803fd010000"), "wire.md 9.4")
+        self.assertEqual(device.bulk_in(0x81, 64).data, bytes.fromhex("642710000103e803fd010000"), "octo-protocol.md: query answer")
         self.assertIsNone(device.bulk_in(0x81, 64))
 
     def test_queries_queue_and_short_reads_babble(self):
@@ -672,7 +672,7 @@ class Faults(DeviceCase):
         device.faults.set("factory-names")
         device.restart()
         self.assertEqual(device.memory.settings, DUMP_SETTINGS)
-        self.assertEqual(parse_names(device.memory.names)[4], "Fan 5 ", "wire.md 8: factory names")
+        self.assertEqual(parse_names(device.memory.names)[4], "Fan 5 ", "fidelity.md: factory names")
         self.assertEqual(device.faults.active(), {})
 
     def test_unknown_fault_or_target(self):
@@ -778,7 +778,7 @@ class Sessions(DeviceCase):
         for _ in range(3):
             clock.advance(1000)
             seen.append(u16(host.status(), 0x0F))
-        self.assertIn(saved, seen[:2], "wire.md 5.5: within 1.04 s")
+        self.assertIn(saved, seen[:2], "octo-protocol.md: within 1.04 s")
         device.bulk_out(0x02, vector("query-01"))
         self.assertEqual(device.bulk_in(0x81, 64).data[9], 2)
 

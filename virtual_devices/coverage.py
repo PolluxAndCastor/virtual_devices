@@ -118,7 +118,7 @@ def generate(root=recorded.FIXTURES):
         lines += ["", "## Earlier OCTO evidence", "",
                   "The [manual OCTO 1021 dump](../fixtures/octo-1021/) holds **seen** descriptors, settings",
                   "and one status report. The [bench](../bench/README.md) documents **measured** responses",
-                  "including fan and pump speed changes. [Golden vectors](spec/golden.md) include test cases",
+                  "including fan and pump speed changes. [Golden vectors](fidelity.md#evidence-and-sources) include test cases",
                   "with their own evidence marks. These sources are separate from the recorder inventory."]
     lines += ["", "## Reading the data", "",
               "Intervals are **measured** between status reports. Ranges are **decoded** from the",

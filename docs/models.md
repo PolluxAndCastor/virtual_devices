@@ -1,158 +1,145 @@
 # Device models
 
-These profiles let a guest exercise discovery, report parsing, controls and read-back.
-Only the [OCTO](fidelity.md) has a measured fan and coolant model.
-Its default headers are six [measured fans and a D5 pump](control.md#fans-and-pump).
-Keep the simulator [inside a VM](safety.md).
+What each model does and how well it is known. The [OCTO](fidelity.md) has its own page: only it has a
+measured fan and coolant model. [The marks](fidelity.md#evidence-and-sources) are the same. Keep the
+simulator [inside a VM](safety.md).
 
-## Evidence
+## Synthetic models
 
-The linked Coldplate protocol notes give the sources for each layout.
-**Reported** means a published layout or sample. **Seen** means observed on a unit.
-**Decoded** identifies fields inferred from traffic. All other values and responses
-here are **assumed**. The tests generate synthetic reports from these layouts.
-They contain no device captures.
+They come from published layouts, not from captures. Coldplate's notes, linked in the table, give the sources.
+All values and answers not named here are **assumed**. A firmware number changes only the number and,
+where the table says so, the layout. Lengths count the report ID.
 
-Lengths count the report ID. Firmware numbers select the reported version.
-A different number alone does not reproduce a firmware revision.
-
-| Profile | Default firmware | Status bytes | Evidence and scope |
+| Model | Firmware | Status bytes | Evidence and scope |
 |---|---:|---:|---|
-| [quadro](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/quadro-protocol.md) | 1034 | 220 | **Seen** layout. 1028 uses the **reported** 188-byte layout. Four outputs, physical and software temperatures, flow and names. |
-| [d5next](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/d5next-protocol.md) | 1019 | 158 | **Reported** fan and pump blocks, coolant temperature and supply readings. Flow scales with pump speed. |
-| [aquastream](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/aquastream-protocol.md) | 1011 | 104 | **Reported** ULTIMATE pump, fan, temperature, pressure and flow readings. |
-| [aquastream_xt](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/aquastream-xt-protocol.md) | 1017 | 66 | **Reported** pump and fan periods. Manual power changes fan speed, voltage and the stopped flag. |
-| [aquaero5 and aquaero6](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/aquaero-protocol.md) | 2104 | 903 | **Seen** structure 1200. Versions below 2100 use 871 bytes as on 2009. Hardware words 5600 and 6000 distinguish the models. |
-| [highflow](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/highflow-protocol.md) | 1017 | 164 | **Decoded** NEXT fields. Counters advance at a nominal 120 l/h. Water quality uses the configured conductivity endpoints. |
-| [highflow_usb and mps](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/highflow-usb-protocol.md) | 1012 | 50 | **Reported** common layout. The product names distinguish high flow USB and mps flow 100. |
-| [farbwerk360](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/farbwerk360-protocol.md) | 1025 | 182 | **Reported** temperature inputs and settings. Starts with one single-colour controller on each strip. |
-| [farbwerk_usb](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/farbwerk-usb-protocol.md) | 1009 | 140 | **Reported** structure 4, three connected inputs and four RGB outputs. |
-| [ampinel](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/ampinel-protocol.md) | — | 544 | **Reported** six channel currents, voltage, power and hotspot. No known firmware field. |
-| [leakshield](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/leakshield-protocol.md) | 1018 | 820 | **Reported** pressure, temperature, volume and feed fields. Firmware offset and version are **assumed**. |
-| [poweradjust3](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/poweradjust3-protocol.md) | 1010 | 49 | **Reported** speed, temperatures, voltage, current and flow. |
+| [quadro](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/quadro-protocol.md) | 1034 | 220 | **Seen** layout. 1028 has the **reported** 188 bytes. Four outputs, physical and software sensors, flow, names |
+| [d5next](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/d5next-protocol.md) | 1019 | 158 | **Reported** fan, pump, coolant, supply. Flow follows pump speed |
+| [aquastream](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/aquastream-protocol.md) (ULTIMATE) | 1011 | 104 | **Reported** pump, fan, temperatures, pressure, flow |
+| [aquastream_xt](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/aquastream-xt-protocol.md) | 1017 | 66 | **Reported** pump and fan periods. Manual power changes fan speed, voltage and the stopped flag |
+| [aquaero5, aquaero6](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/aquaero-protocol.md) | 2104 | 903 | **Seen** structure 1200. Below 2100, 871 bytes as on 2009. Hardware words 5600 and 6000 |
+| [highflow](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/highflow-protocol.md) (NEXT) | 1017 | 164 | **Decoded**. Counters run at 120 l/h. Water quality uses the conductivity endpoints in the settings |
+| [highflow_usb, mps](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/highflow-usb-protocol.md) (flow 100) | 1012 | 50 | **Reported** common layout, told apart by product name |
+| [farbwerk360](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/farbwerk360-protocol.md) | 1025 | 182 | **Reported** temperatures and settings. Starts with one single-colour controller on each strip |
+| [farbwerk_usb](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/farbwerk-usb-protocol.md) | 1009 | 140 | **Reported** structure 4, three sensors, four RGB outputs |
+| [ampinel](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/ampinel-protocol.md) | none known | 544 | **Reported** six currents, voltage, power, hotspot |
+| [leakshield](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/leakshield-protocol.md) | 1018 | 820 | **Reported** pressure, temperature, volume, feeds. Firmware number and place **assumed** |
+| [poweradjust3](https://github.com/sknowledge1/Coldplate/blob/main/docs/devices/poweradjust3-protocol.md) | 1010 | 49 | **Reported** speed, temperatures, voltage, current, flow |
 
-The [Coldplate product list](https://github.com/sknowledge1/Coldplate/blob/main/crates/coldplate-proto/src/devices.rs)
-also identifies aquaero4, aquaduct_ii_iii, aquaduct_iv_v, tubemeter and vision.
-Their protocols are **open**. They supply no readings.
-VISION advertises [report sizes](#reported-setups) on three interfaces.
+aquaero4, aquaduct_ii_iii, aquaduct_iv_v, tubemeter and vision are known by USB ID only, from
+[Coldplate's product list](https://github.com/sknowledge1/Coldplate/blob/main/crates/coldplate-proto/src/devices.rs). Their protocols are **open**, and they
+send no readings.
+
+### Requests
+
+aquastream XT, high flow USB, mps and poweradjust 3 are asked for their status by feature report and carry one
+little-endian serial word. The others send input report 1 with two big-endian words, at byte 7 on aquaero and
+byte 3 elsewhere, as the [Linux driver](https://github.com/torvalds/linux/blob/master/drivers/hwmon/aquacomputer_d5next.c) reads them.
+
+| Model | Feature reports in bytes | Save |
+|---|---|---|
+| QUADRO | Settings 961, names 1013 | Feature 2, on 1034 also output 2 |
+| D5 NEXT | Settings 809 | Feature 2 |
+| high flow NEXT | Settings 682, names 773 | Output 2 |
+| farbwerk 360 | Settings 1666 | Output 2 |
+| aquastream XT | Settings 52 | Feature 2, four bytes. That it lasts is **assumed** |
+| aquaero 5 and 6 | Settings 2707 | None: edits last until power is cut. Its command report is listed and never executed |
+
+A write must match report ID, two header bytes and length. Settings have ID 3 and names ID 8, with CRC-16/USB over all
+but the ID and the checksum. XT (ID 6) and aquaero (ID 11) have no checksum. QUADRO takes 67-byte
+software sensor packets and LEAKSHIELD 51-byte pump and flow packets, both on bulk OUT endpoint 2. Only the LEAKSHIELD's checksum
+includes the ID. In a synthetic model the values last until replaced or power is cut. Real expiry and unit handling are **open**.
+
+### Limits
+
+Readings follow a 24-second cycle. Speeds follow power at once and linearly. QUADRO, D5 NEXT and aquaero
+interpolate curves linearly and estimate temperature targets in proportion. QUADRO and D5 NEXT apply power limits
+and fallback power, and a QUADRO output can follow another. An aquaero preset is shared by its outputs and scaled to the range of each. Temperature offsets affect readings.
+Other settings, such as lighting, display and calibration, only read back. Startup, full PID control, hysteresis, alarms and
+inertia are **open**. No profile predicts physical safety or durability.
 
 ## Reported setups
 
-The [lab presets](lab.md#reported-setups) use the public summaries on
-[Coldplate #68](https://github.com/sknowledge1/Coldplate/issues/68).
-Report lengths and selected starting values are **reported**.
-Timing, missing fields and all unreported values are **assumed**.
-The simulator uses made-up serial numbers. It contains no owner captures.
+The [setups](running.md#setups) `aquabus`, `dual-pump` and `vision-loop` follow public summaries on
+[Coldplate #68](https://github.com/sknowledge1/Coldplate/issues/68). Report lengths and some starting values are **reported**. Descriptors, endpoint
+numbers, timing and all other values are **assumed**, serials are made up.
 
-- [Linux aquabus pair](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7679687843).
-  Both devices give a fixed, read-only view. The QUADRO reports address 28
-  and 522 pulses per litre. Its four speeds appear in aquaero 6 slots 5–8.
-  The [Windows report](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7679801451)
-  confirms the same vendor interfaces and report sizes. The old collector
-  listed each twice. The simulator presents one of each. Bus commands,
-  address changes and unplugging one end of the aquabus link remain **open**.
-- [Two pumps](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7933367564).
-  Both D5 NEXT units advertise 162 bytes and LEAKSHIELD advertises 837.
-  Their firmware is **open**. The preset uses the usual synthetic readings
-  with zero padding. The meter starts at 33 l/h with no external probe.
-- [Display loop](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7952510434).
-  The meter starts at 178.7 l/h with a −1.40 °C internal offset and no
-  external probe. Both meter presets use the reported limits, brightness
-  and standby flags. Actual alarm responses remain **open**.
-  The OCTO uses the 1021 model with a 1020 version number.
-  VISION advertises a 272-byte input on vendor interface 0.
-  Its other two interfaces are inert. No key presses, display contents
-  or temperature readings are simulated.
+- **[aquabus](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7679687843)**, the report sizes confirmed
+  [on Windows](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7679801451): a fixed read-only view. The QUADRO has address 28 and 522 pulses per
+  litre, and its four speeds are slots 5 to 8 of the aquaero 6. Bus commands, address changes and
+  unplugging one end are **open**.
+- **[dual-pump](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7933367564)**: both D5 NEXT list 162 bytes and the LEAKSHIELD 837, firmware **open**. The rest is
+  synthetic with zeros behind it. The meter starts at 33 l/h without an external probe.
+- **[vision-loop](https://github.com/sknowledge1/Coldplate/issues/68#issuecomment-7952510434)**: the meter starts at 178.7 l/h with an internal offset of −1.40 °C and no external probe. The OCTO is the 1021
+  model with the number 1020. VISION lists a 272-byte input on interface 0, its other two interfaces are idle, and no key
+  presses, display or temperatures are simulated.
 
-Only the HID sizes were reported. The exact descriptors and endpoint
-numbers are **assumed**. Auxiliary interfaces without known reports use
-idle USB endpoints. Models without a bulk interface omit the OCTO’s
-WinUSB binding on interface 0. A listed report can still stall on a read or write.
-The QUADRO 1034 descriptor lists output 2. The standalone model also accepts
-the feature save used by Coldplate.
+Both meters use the reported limits, brightness and standby flags. How real alarms answer is **open**. Interfaces
+without a known report have idle endpoints, a listed report may still stall, and models without a bulk interface have no WinUSB binding.
 
 ## Recorded devices
 
-A folder in [`fixtures/`](../fixtures/README.md) with a `device.json` holds a recording of a real unit,
-made by [the recorder or the collector](recording.md). `serve <model>:<firmware>` plays the unit
-with the lowest number and `serve <model>:<firmware>:<unit>` another one. `python3 -m virtual_devices list` names them.
+A folder in [`fixtures/`](../fixtures/README.md) with a `device.json` is a recording of a real unit, made by
+[the recorder or the collector](recording.md).
 
 | What a guest gets | Evidence |
 |---|---|
-| Descriptors, settings and every other recorded report | **Seen** on that unit |
-| A keyboard or mouse interface whose report descriptor Windows did not give out, as on the aquaero, stalls that request | The descriptor is **open**, the stall **assumed**. [What guests do then](#an-aquaero-without-its-keyboard-and-mouse) is **measured** |
-| Status reports on the endpoint its descriptors give: high flow NEXT and OCTO `0x83`, VISION `0x81` | **Seen** |
-| The time between them: the median of the recording, such as 500 ms for the VISION and 1010 ms for the OCTO | **Measured** |
-| After the last recorded report the first one follows again | **Assumed** |
-| Uptime, and the high flow NEXT's and VISION's other counters, count on without a jump back | Their pace is **measured** in the recording, going on is **assumed** |
-| A power cut starts the uptime again at the first recorded value | **Assumed**. A real unit starts at zero |
-| Settings and names can be written and read back, and survive a restart after the save command | Report sizes and checksum **seen**, a refused write **assumed** |
-| Packets of a kind and length the model takes are accepted | See the protocol notes of the model |
-| Software sensor values show in the status, 15 s on OCTO, 10 s on QUADRO and five minutes on LEAKSHIELD | OCTO **measured**, the others **reported** |
+| Descriptors, settings, every other recorded report, status on the endpoint its descriptors give | **Seen** on that unit |
+| A keyboard or mouse interface whose report descriptor Windows did not give out stalls that request | Descriptor **open**, stall **assumed** |
+| The median time between reports, such as 500 ms for the VISION and 1010 ms for the OCTO | **Measured** |
+| After the last report the first again. Uptime and the other counters of high flow NEXT and VISION count on | Their pace **measured**, the rest **assumed** |
+| Uptime after a power cut from the first recorded value. A real unit starts at zero | **Assumed** |
+| Settings and names can be written, read back and saved | Sizes and checksum **seen**, a refused write **assumed** |
+| Packets of a kind and length the model takes are accepted | Coldplate's notes |
+| Software sensors show in the status for 15 s on OCTO, 10 s on QUADRO, five minutes on LEAKSHIELD | OCTO **measured**, others **reported** |
+
+`virtual_devices/families.py` holds where each model keeps its data. That a names report of 773 bytes on the D5 NEXT
+or 3091 bytes on the LEAKSHIELD is laid out like the known ones is **assumed**.
 
 ### An aquaero without its keyboard and mouse
 
 **Measured** on 25 December 2026 with `aquaero6:2104` over usbredir:
 
-- **Windows 11:** interfaces 0 and 1 show as "USB Input Device" with the problem "failed to start".
-  Interface 2 works. The Windows software X.96 lists the aquaero, shows its readings and offers its pages.
-- **Linux 7.3.8:** `usbhid` gives up on interfaces 0 and 1 with error -32. Interface 2 sends its 903 bytes every 1000 ms.
-- **Linux's `aquacomputer_d5next` driver:** in 7.3.8 it also turns interface 2 away, and no hidraw device is left.
-  This is a fault of the driver, not of the recording. It wants two collections, and a real aquaero has one there.
-  Linux [fixed it](https://github.com/torvalds/linux/commit/0fa2474dd3), in 7.3.10 for example. Until then, run
-  `rmmod aquacomputer_d5next` in the guest. The aquaero without a recorded firmware has two collections and is not affected.
+- **Windows 11** shows interfaces 0 and 1 as failed to start. Interface 2 works, and the Windows software X.96 lists the
+  aquaero with its readings and pages.
+- **Linux 7.3.8**: `usbhid` gives up on interfaces 0 and 1 with error -32. Interface 2 sends 903 bytes every 1000 ms.
+- **`aquacomputer_d5next` in 7.3.8** also turns interface 2 away, and no hidraw device is left. This is the driver's fault: it
+  wants two collections, a real aquaero has one there. Linux [fixed it](https://github.com/torvalds/linux/commit/0fa2474dd3), in 7.3.10 for example. Until then run
+  `rmmod aquacomputer_d5next` in the guest. The synthetic aquaero has two collections.
 
 ### Writes
 
-`reactions.jsonl` holds what a unit did after each write of a test. Without it, how
-the unit reacts to a changed setting is **open**, and the readings do not follow a write.
+`reactions.jsonl` holds what a unit did after each write of a test. A write that is in the file gets:
 
-| What a guest gets for a write that is in the file | Evidence |
+| What | Evidence |
 |---|---|
-| The same answer after the same time, refused and unanswered ones too | **Seen** on that unit |
-| What the unit kept, if it kept something else than was sent | **Seen** |
-| The status reports that followed, each at its time after the write | **Seen** |
-| If the same write was recorded more than once, the one whose step before left the device as it is now | **Assumed** to fit best |
-| A packet or a names report recorded with other settings than those in force is taken like one nobody recorded | **Assumed** |
-| After a save the status of an OCTO shows the checksum of the saved settings | **Measured** on firmware 1021. Firmware 1020 shows a zero in its recording, and after a save it is **open** |
-| The last of these reports stays, and its counters count on | **Assumed** |
-| Settings and names equal to the folder's own bring the recorded status reports back | **Assumed** |
+| The same answer after the same time, refused and unanswered ones too, what the unit kept, and the reports that followed | **Seen** on that unit |
+| Of several recordings of the same write, the one whose step before left the device as it is now | **Assumed** to fit best |
+| After a save, an OCTO's status shows the checksum of the saved settings | **Measured** on 1021. 1020 shows zero in its recording, and after a save it is **open** |
+| The last of these reports stays and counts on. Writing the folder's own settings and names brings the recorded reports back | **Assumed** |
 
-Any other write is kept and can be read back, and the readings stay as they are.
+Any other write is kept and reads back, and the readings stay as they are: how the unit reacts is
+**open**. So is a packet or a names report recorded under other settings than those in force (**assumed**).
 
 ### Fitted numbers
 
-```sh
-python3 -m virtual_devices fit fixtures/<folder>            # print the report
-python3 -m virtual_devices fit fixtures/<folder> --write    # and keep the numbers in fit.json
-python3 -m virtual_devices serve octo:1020 --fitted         # use them for writes nobody recorded
-```
+`python3 -m virtual_devices fit fixtures/<folder>` puts the measured OCTO on the numbers of another OCTO, QUADRO
+or D5 NEXT whose folder has reactions, and prints a report. `--write` keeps them in `fit.json`, and `serve --fitted` uses them for writes
+nobody recorded. No folder has one yet.
 
-`fit` puts the [measured OCTO](fidelity.md) on the numbers of another recording. It takes an OCTO, a QUADRO or a
-D5 NEXT whose folder has reactions.
+**With `--fitted`, power, speed, current and flags after such a write are modelled, not recorded.** It is off by default. Recorded writes still get the recorded answer.
+A rule the report names as different still runs as on the OCTO.
 
 | Part | Evidence |
 |---|---|
-| Settled speed and current at each power, start and stop power, and the share of a change that the shown speed takes on each second | **Measured** in the steps and holds tests of the recording |
-| Speed of a pump at 0 % | **Measured** in the pump-stop test, if its owner agreed to it |
-| Run-up and run-down | Fitted to the steps, holds and boost tests. The search starts from the measured fans and pump, and the report says which number the tests hardly show |
-| Short kick at the start, and how fast the current follows | **Assumed** to be those of the measured fans |
-| Speed at 0 % where the tests did not show it | **Assumed**: full speed for a pump with its own supply, else a stop |
-| Control rules | Those of OCTO firmware 1021. The report names each one that the recording contradicts |
+| Settled speed and current at each power, start and stop power, share of a change the shown speed takes on each second | **Measured** in the steps and holds tests |
+| Speed of a pump at 0 % | **Measured** in the pump-stop test if its owner agreed. Else **assumed**: full speed for a pump with its own supply, a stop for others |
+| Run-up and run-down | Fitted to steps, holds and boost, from the measured fans and pump on. The report says which numbers the tests hardly show |
+| Kick at the start, and how fast the current follows | **Assumed** as on the measured fans |
+| Control rules | Those of OCTO firmware 1021. The report names each one the recording contradicts |
 
-The jumps test is not used for the numbers. The report states how far the model is off there, on average and
-at most, beside the error of a speed that simply stays what it was before each write.
-At which moment of each second the device reads a speed is not known. The model may read it up to a second earlier
-or later, and a fast pump changes by hundreds of rpm in that time. For the simulated pump that is about half of the mean
-error of 147 rpm.
-
-**With `--fitted` the outputs are modelled, not recorded.** It is off by default. Recorded writes still get the recorded
-answer. After any other one the power, speed, current and flags in the status come from the model, all else
-from the recorded reports. A rule that the report names as different still runs as on the OCTO.
-
-The recordings of an OCTO 1021 in `fixtures/golden/` check the method. The settled speeds come out 1.2 to 2.7 rpm
-from those of `virtual_fan` and `virtual_d5` on average and at most 24 rpm. Start and stop power, reading lag and
-the kind of each output are the same. For the jumps the errors in rpm are:
+The jumps test is kept out of the fit and measures its error. The OCTO 1021 recordings in `fixtures/golden/` check the
+method. Settled speeds come out 1.2 to 2.7 rpm from `virtual_fan` and `virtual_d5` on average and 24 rpm at most, with the same start
+and stop power, lag and kind. Errors over the jumps in rpm:
 
 | Output | 1 | 2 | 3 | 4 | 5 | 6 | 7, the pump |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -162,58 +149,10 @@ the kind of each output are the same. For the jumps the errors in rpm are:
 | Speed stays as before the write, mean | 787 | 686 | 701 | 667 | 686 | 673 | 2499 |
 | Speed stays as before the write, largest | 1541 | 1357 | 1364 | 1348 | 1360 | 1358 | 3980 |
 
-Errors above 300 rpm last one or two reports for the fans and up to four for the pump, while the speed changes.
-The hand-made numbers were fitted to these same jumps, and the search starts from them. From a start that
-is off by up to two times, the fans' mean error is 29 to 51 rpm. The pump's is 93 to 332 rpm, as
-small steps do not show how fast it changes at most.
-No rule differs: preset, curve, target mode, fallback, minimum and maximum and overrides on output 8, and
-start boost on outputs 1 to 6. Following another output and the expiry of a software sensor are not in those recordings.
-For the QUADRO and the D5 NEXT there are only made-up recordings so far. Their known numbers come back.
-
-`virtual_devices/families.py` holds where each model keeps its serial number, firmware, settings,
-names and save command. The places come from the protocol notes above. That a names report of
-773 bytes on the D5 NEXT, or of 3091 bytes on the LEAKSHIELD, is laid out like the known ones is **assumed**.
-
-## Transfers
-
-aquastream XT, high flow USB, mps and poweradjust 3 use feature reads for status.
-Each carries one little-endian serial word. The second USB word stays zero.
-Other models with readings use input report 1 and two big-endian serial words.
-The [Linux driver](https://github.com/torvalds/linux/blob/master/drivers/hwmon/aquacomputer_d5next.c)
-places those words at byte 7 on aquaero and byte 3 on the other models.
-
-| Models | Feature reports in bytes | Save request |
-|---|---|---|
-| QUADRO | Settings 961, names 1013 | Feature 2, on 1034 also output 2 |
-| D5 NEXT | Settings 809 | Feature 2 |
-| high flow NEXT | Settings 682, names 773 | Output 2 |
-| farbwerk 360 | Settings 1666 | Output 2 |
-| aquastream XT | Settings 52 | Feature 2, four bytes |
-| aquaero 5 and 6 | Settings 2707 | Volatile edits only |
-
-Synthetic writes must match the model’s report ID, two header bytes and length.
-The first four rows use settings ID 3 and names ID 8 where present.
-CRC-16/USB excludes the ID and the two checksum bytes.
-XT uses ID 6 and aquaero uses ID 11, both without a checksum.
-XT persistence after its secondary request is **assumed**.
-The aquaero command descriptor is present for discovery.
-The simulator does not execute that command.
-
-QUADRO accepts 67-byte software sensor packets. LEAKSHIELD accepts 51-byte
-pump and flow packets. Both use bulk OUT endpoint 2. Only the LEAKSHIELD
-checksum includes the ID. Values last until replaced or power is cut.
-Real expiry times and unit handling remain **open**.
-
-## Model limits
-
-A repeatable 24-second cycle varies the readings. Fan and pump speeds
-respond immediately to power. The response is linear. QUADRO and D5 NEXT
-apply configured limits and fallback power. QUADRO can follow another fan.
-Aquaero shares presets across assigned outputs and scales them to each range.
-All three use linear interpolation for curves and a proportional estimate
-for temperature targets. Startup behaviour, full PID control, hysteresis,
-alarms and physical inertia remain **open**.
-
-Temperature offsets affect readings. Other settings can round-trip without
-a visible effect, including lighting, display and calibration fields.
-The profiles make no prediction about physical safety or durability.
+- Errors above 300 rpm last one or two reports for the fans and up to four for the pump. The moment in each second at which the
+  device reads a speed is unknown, which makes about half of the mean error of 147 rpm of the simulated pump in the tests.
+- The hand-made numbers were fitted to these same jumps, and the search starts from them. From a start up to two times off, the
+  fans' mean error is 29 to 51 rpm and the pump's 93 to 332 rpm, as small steps do not show its top rate of change.
+- No rule differs: preset, curve, target, fallback, limits and overrides on output 8, start boost on 1 to 6. Following another
+  output and the expiry of a software sensor are not in those recordings.
+- For QUADRO and D5 NEXT there are only made-up recordings so far. Their known numbers come back.

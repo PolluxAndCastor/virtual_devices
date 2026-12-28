@@ -23,7 +23,7 @@ Simulate unplugging a pump, interrupting a save or cutting power to a controller
 Virtual Devices is an [independent community project](#independent).
 Aqua Computer GmbH & Co. KG does not make or support it.
 
-[Quick start](#quick-start) · [Device profiles](#device-profiles) · [Recording coverage](docs/coverage.md) · [Record your device](docs/recording.md) · [All docs](docs/README.md)
+[Quick start](#quick-start) · [Device profiles](#device-profiles) · [Recording coverage](docs/coverage.md) · [Record your device](docs/recording.md) · [Run](docs/running.md) · [Guests](docs/guests.md) · [Safety](docs/safety.md)
 
 ## Quick start
 
@@ -56,12 +56,9 @@ From the repository root, start a virtual OCTO and QUADRO on the Linux host.
 python3 -m virtual_devices serve octo quadro --usbredir 4000
 ```
 
-Leave that terminal running. [Connect the QEMU guest](docs/lab.md#connecting)
-to port **4000** for the OCTO and **4001** for the QUADRO. The simulator
-prints the ports and control sockets and saves them in `local/lab/ready.json`.
-
-In a second terminal at the repository root, inspect the QUADRO, then
-disconnect it. The OCTO stays connected.
+Leave that terminal running. [Connect the QEMU guest](docs/running.md#connecting)
+to port **4000** for the OCTO and **4001** for the QUADRO. In a second terminal,
+unplug the QUADRO. The OCTO stays connected.
 
 ```sh
 python3 -m virtual_devices ctl local/lab/02-quadro.sock state
@@ -69,9 +66,8 @@ python3 -m virtual_devices ctl local/lab/02-quadro.sock disconnect
 ```
 
 Press **Ctrl+C** in the first terminal to stop the lab.
-Try a [multi-device setup](docs/lab.md#reported-setups),
-[simulate a fault](docs/lab.md#faults-and-power) or
-[use USB/IP inside a Linux guest](docs/linux-guest.md#over-usbip).
+Try a [multi-device setup](docs/running.md#setups), [a fault](docs/running.md#faults)
+or [a ready-made Linux or Windows guest](docs/guests.md).
 
 ## Device profiles
 
@@ -83,11 +79,10 @@ Try a [multi-device setup](docs/lab.md#reported-setups),
 | USB identification only | VISION, tubemeter, aquaero 4, aquaduct II/III, aquaduct IV/V |
 
 The [OCTO model](docs/fidelity.md) combines USB data from firmware 1021
-with [measurements of six fans and a D5 pump](docs/control.md#fans-and-pump).
-You can also replay [recorded units](docs/models.md#recorded-devices).
-For example, `vision` provides identification only, while `vision:1018`
-replays recorded status reports. See [models and limits](docs/models.md)
-for the evidence behind each profile.
+with measurements of six fans and a D5 pump. [Recorded units](docs/models.md#recorded-devices)
+play back what a real one sent: `vision` gives identification only, `vision:1018` recorded
+status reports. [Device models](docs/models.md) has the evidence and limits of each profile,
+[Hosts and transports](docs/usb.md) what Linux, Coldplate and Windows ask of a device.
 
 ## Contribute
 
@@ -95,17 +90,13 @@ for the evidence behind each profile.
 Keep your current wiring, settings and firmware.
 
 - On Linux, the [read-only recorder](docs/recording.md) takes about two minutes
-  per device with `python3 -m recorder --no-vm`. The full run (`python3 -m recorder`)
-  also captures pages from the Windows software in a separate VM.
-  Allow [45 GB of disk space](docs/recording.md#what-it-needs) and one to three hours.
+  per device, or one to three hours with the pages of the Windows software.
 - On Linux or Windows, the [Coldplate Device Collector](https://github.com/sknowledge1/Coldplate/blob/main/collect_devices/README.md)
   (0.6.0 or newer) needs no Python or VM. On Linux, optional tests change and
   restore settings only with your approval for that device.
 
-**Working on code?** Each model lives in [devices/](devices/).
-Run `python3 -m unittest` for the offline suite. See the
-[contribution guide](CONTRIBUTING.md) and
-[how to check against Coldplate](docs/lab.md#compare-with-coldplate).
+**Working on code?** See the [contribution guide](CONTRIBUTING.md) and the
+[bench](bench/README.md) that tests writes on a real OCTO.
 
 ## Get help
 

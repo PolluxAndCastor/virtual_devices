@@ -151,7 +151,7 @@ class DescriptorsTest(unittest.TestCase):
         self.usb.idle_rate = 5
         self.usb.reset()
         self.assertEqual((self.usb.configuration, self.usb.alt, self.usb.halted, self.usb.idle_rate),
-                         (1, {0: 0, 1: 0}, set(), 0), "usbredir.md reset received; host.c 803-818")
+                         (1, {0: 0, 1: 0}, set(), 0), "docs/usb.md, usbredir: reset; host.c 803-818")
         self.assertEqual(self.ask("80 06 0100 0000 0012").data, self.descriptors.device)
 
     def test_other_standard_requests_stall(self):

@@ -296,7 +296,7 @@ class StatusTest(unittest.TestCase):
         self.assertEqual([c.output for c in status.controllers], [3080] * 6 + [3117, 0, 10000, 10000])
         self.assertEqual({(c.input_offset, c.output_offset, c.scale) for c in status.controllers}, {(0, 0, 1000)})
         self.assertEqual((status.alarms_now, status.alarms_seen), (0, 0))
-        self.assertEqual(status.current_halves, (27, 6, 6, 8, 8, 7, 0, 0), "wire.md 5.4")
+        self.assertEqual(status.current_halves, (27, 6, 6, 8, 8, 7, 0, 0), "fidelity.md, Status bytes")
 
     def test_recorded_status_vectors_parse_to_their_values_and_build_back(self):
         for vector in vectors("status"):
@@ -336,10 +336,10 @@ class StatusTest(unittest.TestCase):
                 if fan.voltage:
                     slots += 1
                     hits += halves // 2 == fan.current
-                    self.assertLessEqual(abs(halves // 2 - fan.current), 1, "wire.md 5.4")
+                    self.assertLessEqual(abs(halves // 2 - fan.current), 1, "fidelity.md, Status bytes")
                 else:
                     self.assertEqual(halves, 0)
-        self.assertGreaterEqual(hits, slots - 2, "wire.md 5.4: 30 of 32 in four reports")
+        self.assertGreaterEqual(hits, slots - 2, "fidelity.md, Status bytes: 30 of 32 in four reports")
 
     def test_made_up_status_vectors_parse_to_their_fields(self):
         base = bytearray(STATUS_LEN)
