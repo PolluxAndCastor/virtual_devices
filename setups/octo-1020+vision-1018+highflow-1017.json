@@ -1,0 +1,30 @@
+{
+  "collector": "0.6.2",
+  "devices": [
+    {
+      "folder": "octo-1020",
+      "outputs": [
+        "fan",
+        "fan",
+        "fan",
+        "fan",
+        "empty",
+        "fan",
+        "fan",
+        "pump"
+      ]
+    },
+    {
+      "folder": "vision-1018",
+      "said": {
+        "display": "switch between 4 pages where temps are reported"
+      }
+    },
+    {
+      "folder": "highflow-1017"
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-26",
+  "system": "windows"
+}

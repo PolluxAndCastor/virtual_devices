@@ -1,91 +1,113 @@
-# virtual_devices
+![Virtual Devices](docs/devices.png)
 
-Test [Coldplate](https://github.com/sknowledge1/Coldplate) with one virtual Aqua Computer
-device or a whole cooling loop. Mix models, add a second controller, interrupt a save
-or reconnect one device while the others keep running.
+# Simulate Aqua Computer USB devices
 
-> [!IMPORTANT]
-> **[Independent](#independent) and community-made:** not made or
-> supported by Aqua Computer GmbH & Co. KG.
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](#quick-start)
+[![simulator: standard library only](https://img.shields.io/badge/simulator-standard%20library%20only-008578)](#quick-start)
+[![simulator tests](https://img.shields.io/github/actions/workflow/status/sknowledge1/virtual_devices/tests.yml?branch=main&label=simulator%20tests)](https://github.com/sknowledge1/virtual_devices/actions/workflows/tests.yml)
 
-**[Recording coverage and what would help](docs/coverage.md)** · [Record your device](docs/recording.md)
+[![quick start: no hardware needed](https://img.shields.io/badge/quick%20start-no%20hardware%20needed-008578)](#quick-start)
+[![quick start: no VM required](https://img.shields.io/badge/quick%20start-no%20VM%20required-success)](#quick-start)
+[![replay: offline](https://img.shields.io/badge/replay-offline-008578)](#quick-start)
 
-![Coldplate logo beside the words Virtual Devices](docs/devices.png)
+[![device profiles: 20](https://img.shields.io/badge/device%20profiles-20-blue)](#device-profiles)
+[![recorded units: 11](https://img.shields.io/badge/recorded%20units-11-7952b3)](docs/coverage.md)
+[![Coldplate: ecosystem](https://img.shields.io/badge/Coldplate-ecosystem-7952b3)](https://github.com/sknowledge1/Coldplate)
+[![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
 
-| Category | Virtual device profiles |
-|---|---|
-| Controllers | OCTO, QUADRO, farbwerk USB, farbwerk 360, poweradjust 3 |
-| Pumps and monitoring | D5 NEXT, aquastream ULTIMATE, aquastream XT, LEAKSHIELD, AMPINEL |
-| Sensors and displays | high flow NEXT, high flow USB, mps flow 100, VISION, tubemeter |
-| Controllers and radiators | aquaero 4, aquaero 5, aquaero 6, aquaduct II/III, aquaduct IV/V |
+Test [Coldplate](https://github.com/sknowledge1/Coldplate), Linux software for
+fan and pump control, without touching the hardware that cools your PC.
+Give a virtual machine (VM) one USB device or a whole cooling loop.
+Simulate unplugging a pump, interrupting a save or cutting power to a controller.
 
-The [OCTO model](docs/fidelity.md) uses recorded USB
-data from firmware 1021 and a simulated cooling loop with
-[six measured fans and a D5 pump](docs/control.md#fans-and-pump). Fourteen other profiles
-produce synthetic readings. VISION, tubemeter, aquaero 4 and the two aquaduct
-profiles support identification only. See [models and limits](docs/models.md)
-for the settings and commands each model accepts.
+Virtual Devices is an [independent community project](#independent).
+Aqua Computer GmbH & Co. KG does not make or support it.
 
-**Serve devices only to a virtual machine.** Keep real USB hardware out of the guest.
-Never attach a simulator to the host. Read [Safety](docs/safety.md) first.
+[Quick start](#quick-start) · [Device profiles](#device-profiles) · [Recording coverage](docs/coverage.md) · [Record your device](docs/recording.md) · [Run](docs/running.md) · [Guests](docs/guests.md) · [Safety](docs/safety.md)
+
+## Quick start
+
+You need Linux, Git and **Python 3.11 or newer**. The simulator uses only
+the standard library. After cloning, you can run this check offline without
+a VM or USB devices.
+
+```sh
+git clone https://github.com/sknowledge1/virtual_devices.git
+cd virtual_devices
+python3 -m virtual_devices list
+python3 -m virtual_devices check fixtures/octo-1020
+```
+
+`list` shows device keys, recordings and complete setups. The last command
+replays a recording of an OCTO running firmware 1020. Look for
+`fixtures/octo-1020: no difference` followed by a summary of the checks.
 
 ## Start a lab
 
-Use Python 3.11 or newer on Linux. The simulator uses the standard library.
+> [!WARNING]
+> **Connect virtual devices only to an isolated VM.** Never attach them to
+> the host’s USB or pass real USB devices into the same guest. Coldplate on
+> the host could switch to a virtual controller and leave a real pump
+> without sensor input. Read the [safety guide](docs/safety.md) first.
+
+From the repository root, start a virtual OCTO and QUADRO on the Linux host.
 
 ```sh
-python3 -m virtual_devices list
-python3 -m virtual_devices serve octo quadro quadro:1028 d5next --usbredir 4000
+python3 -m virtual_devices serve octo quadro --usbredir 4000
 ```
 
-Connect the guest to ports 4000 through 4003. Each device has its own serial,
-saved settings and control socket. In another terminal, unplug just the first
-QUADRO or fail its next settings write.
+Leave that terminal running. [Connect the QEMU guest](docs/running.md#connecting)
+to port **4000** for the OCTO and **4001** for the QUADRO. In a second terminal,
+unplug the QUADRO. The OCTO stays connected.
 
 ```sh
 python3 -m virtual_devices ctl local/lab/02-quadro.sock state
 python3 -m virtual_devices ctl local/lab/02-quadro.sock disconnect
-python3 -m virtual_devices ctl local/lab/02-quadro.sock fault stall targets=write-settings count=1
 ```
 
-Try the [three reported setups](docs/lab.md#reported-setups) with the Coldplate collector.
-See [running a lab](docs/lab.md) for QEMU, USB/IP, faults and persistence.
-The [original OCTO commands](docs/getting-started.md) still work.
-Each model lives under [devices/](devices/).
+Press **Ctrl+C** in the first terminal to stop the lab.
+Try a [multi-device setup](docs/running.md#setups), [a fault](docs/running.md#faults)
+or [a ready-made Linux or Windows guest](docs/guests.md).
 
-## Add your own device
+## Device profiles
 
-Start with the [contribution wishlist](docs/coverage.md#what-would-help). Another unit can add
-a missing configuration, an operating range or a firmware revision. One run makes a copy of your
-device and prepares a pull request.
+| Default behaviour | Devices |
+| --- | --- |
+| Fan and pump control in a simulated cooling loop | OCTO |
+| Synthetic readings and settings | QUADRO, D5 NEXT, aquastream XT, aquaero 5, aquaero 6, high flow NEXT, farbwerk 360 |
+| Synthetic readings only | aquastream ULTIMATE, high flow USB, mps flow 100, farbwerk USB, AMPINEL, LEAKSHIELD, poweradjust 3 |
+| USB identification only | VISION, tubemeter, aquaero 4, aquaduct II/III, aquaduct IV/V |
 
-Take the recorder if you have Linux, 45 GB of disk space and a few hours. It only reads the device.
-Everyone else takes the
-[Coldplate Device Collector](https://github.com/sknowledge1/Coldplate/blob/main/collect_devices/README.md),
-version 0.6.0 or newer: one download for Linux or Windows, without Python or a virtual machine.
-[Record your device](docs/recording.md) compares them.
+The [OCTO model](docs/fidelity.md) combines USB data from firmware 1021
+with measurements of six fans and a D5 pump. [Recorded units](docs/models.md#recorded-devices)
+play back what a real one sent: `vision` gives identification only, `vision:1018` recorded
+status reports. [Device models](docs/models.md) has the evidence and limits of each profile,
+[Hosts and transports](docs/usb.md) what Linux, Coldplate and Windows ask of a device.
 
-```sh
-python3 -m recorder           # with the pages of the Windows software, in a virtual machine
-python3 -m recorder --no-vm   # the device only, two minutes
-```
+## Contribute
 
-The recorder only reads. The collector can also test how a device reacts, on Linux and after a yes for that device.
+**Have a device?** Check [which recordings would help](docs/coverage.md#what-would-help).
+Keep your current wiring, settings and firmware.
 
-## Verify a change
+- On Linux, the [read-only recorder](docs/recording.md) takes about two minutes
+  per device, or one to three hours with the pages of the Windows software.
+- On Linux or Windows, the [Coldplate Device Collector](https://github.com/sknowledge1/Coldplate/blob/main/collect_devices/README.md)
+  (0.6.0 or newer) needs no Python or VM. On Linux, optional tests change and
+  restore settings only with your approval for that device.
 
-- Run `python3 -m unittest` for the offline suite.
-- Run `python3 -m virtual_devices verify ../Coldplate` against a checkout with device definitions.
-- [Check the devices in Fedora](docs/lab.md#check-a-disposable-linux-guest) or
-  [compare Windows and Coldplate edits](vm/comparison/README.md) from isolated guests.
-- [All documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [GPL-3.0](LICENSE)
+**Working on code?** See the [contribution guide](CONTRIBUTING.md) and the
+[bench](bench/README.md) that tests writes on a real OCTO.
+
+## Get help
+
+Ask questions and report simulator bugs in
+[GitHub Issues](https://github.com/sknowledge1/virtual_devices/issues).
+If you hold rights to material that shouldn’t be here, open an issue there
+and we’ll address it promptly.
 
 ## Independent
 
-virtual_devices is not made, endorsed, sponsored or supported by Aqua Computer
-GmbH & Co. KG. Ask [here](https://github.com/sknowledge1/virtual_devices/issues),
-not their support. If you hold rights in something that shouldn't be here,
-open an issue too; it will be dealt with promptly.
+Virtual Devices and Coldplate are independent community projects. Neither is
+made, endorsed, sponsored or supported by Aqua Computer GmbH & Co. KG.
 
-Coldplate is independent Linux fan and pump control for compatible Aqua Computer
-hardware. It is not made or supported by Aqua Computer GmbH & Co. KG either.
+[GNU General Public License v3.0](LICENSE)

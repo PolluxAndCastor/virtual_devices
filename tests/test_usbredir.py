@@ -329,10 +329,10 @@ class FramingTest(unittest.TestCase):
 
 
 class HandshakeTest(ServerTest):
-    def test_hello_interface_ep_info_and_connect_match_usbredir_md(self):
+    def test_hello_interface_ep_info_and_connect_match_the_recorded_run(self):
         guest = Guest(self.server.port)
         self.guests.append(guest)
-        # usbredir.md "Byte-level handshake", rows 1 and 3-5, seen in run 2; version text is ours.
+        # Bytes seen with QEMU 11.1.3 and Linux 7.3.6 on 9 Dec 2026 (docs/usb.md); version text is ours.
         self.assertEqual(guest.raw(12).hex(), "000000004400000000000000")
         body = guest.raw(0x44)
         self.assertEqual(body[:13], b"virtual_OCTO\0")
@@ -355,7 +355,7 @@ class HandshakeTest(ServerTest):
             + "00" * 16 + "00000005" + "00" * 12
             + "00" * 16 + "00000001" + "00" * 12
             + "0000000040000000" + "00" * 24
-            + "0000400000004000" + "00" * 24), "usbredir.md ep_info: endpoint 0 carries 0, as host.c 470-487")
+            + "0000400000004000" + "00" * 24), "docs/usb.md, usbredir: endpoint 0 carries 0, as host.c 470-487")
         self.assertEqual(guest.raw(16).hex(), "010000000a0000000000000000000000")
         self.assertEqual(guest.raw(10).hex(), "01ef0201700c11f00001")
         guest.expect_sync()
@@ -387,7 +387,8 @@ class HandshakeTest(ServerTest):
 
 
 class ControlTest(ServerTest):
-    def test_get_descriptor_reply_matches_usbredir_md_row_8(self):
+    def test_get_descriptor_reply_matches_the_recorded_run(self):
+        # Seen with QEMU 11.1.3 and Linux 7.3.6 on 9 Dec 2026.
         guest = self.connect()
         guest.sock.sendall(bytes.fromhex("640000000a00000030 00c902 00000000") + bytes.fromhex("80068000000100001200"))
         self.assertEqual(guest.raw(16).hex(), "640000001c00000030" + "00c90200000000")
@@ -440,7 +441,7 @@ class ConfigurationTest(ServerTest):
     def test_the_same_configuration_is_acknowledged_without_info(self):
         guest = self.connect()
         guest.send(SET_CONFIGURATION, 0x02C90270, b"\x01")
-        # usbredir.md row 9, seen in run 2.
+        # Seen with QEMU 11.1.3 and Linux 7.3.6 on 9 Dec 2026.
         self.assertEqual(guest.recv(), (CONFIGURATION_STATUS, 0x02C90270, b"\x00\x01"))
 
     def test_configuration_0_sends_empty_info_first_then_1_again(self):
@@ -477,7 +478,7 @@ class ConfigurationTest(ServerTest):
 class InterruptTest(ServerTest):
     def start(self, guest):
         guest.send(START_INTERRUPT, 0, b"\x83")
-        # usbredir.md row 10, seen in run 2.
+        # Seen with QEMU 11.1.3 and Linux 7.3.6 on 9 Dec 2026.
         self.assertEqual(guest.recv(), (INTERRUPT_STATUS, 0, b"\x00\x83"))
 
     def fragments(self, guest, count):
@@ -489,7 +490,7 @@ class InterruptTest(ServerTest):
         guest.expect_sync()
         self.device.produce()
         packets = self.fragments(guest, 6)
-        # usbredir.md row 11, seen in run 2: ids 0-5, fragment lengths 64 and 7.
+        # Seen with QEMU 11.1.3 and Linux 7.3.6 on 9 Dec 2026: ids 0-5, fragment lengths 64 and 7.
         self.assertEqual([(t, i) for t, i, _ in packets], [(INTERRUPT, n) for n in range(6)])
         self.assertEqual([b[:4] for _, _, b in packets], [bytes.fromhex("83004000")] * 5 + [bytes.fromhex("83000700")])
         self.assertEqual(b"".join(b[4:] for _, _, b in packets), REPORT)
@@ -548,7 +549,7 @@ class InterruptTest(ServerTest):
 
 
 class BulkTest(ServerTest):
-    def test_bulk_out_reply_matches_usbredir_md_row_12(self):
+    def test_bulk_out_reply_matches_the_protocol_document(self):
         guest = self.connect()
         guest.bulk(0x1234, 0x02, 11, bytes.fromhex("0200000002000000 0034c6".replace(" ", "")))
         self.assertEqual(guest.recv(), (BULK, 0x1234, bytes.fromhex("02000b00000000000000")))
@@ -574,7 +575,7 @@ class BulkTest(ServerTest):
         guest = self.connect()
         guest.bulk(0x1_0000_0013, 0x81, 64)
         guest.send(CANCEL, 0x1_0000_0013)
-        # usbredir.md row 14.
+        # A cancelled request that is still pending ends with status 1 (docs/usb.md).
         self.assertEqual(guest.recv(), (BULK, 0x1_0000_0013, bytes.fromhex("81010000000000000000")))
         guest.send(CANCEL, 0x1_0000_0013)
         self.device.answer(bytes(12))
@@ -620,7 +621,7 @@ class PlugTest(ServerTest):
     def test_disconnect_waits_for_the_ack_then_plugs_in_again(self):
         guest = self.connect()
         self.server.disconnect()
-        # usbredir.md row 15, seen in run 4.
+        # Seen with QEMU 11.1.3 and Linux 7.3.6 on 9 Dec 2026, a run with a replug.
         self.assertEqual(guest.recv(), (DEVICE_DISCONNECT, 0, b""))
         self.assertFalse(self.server.attached)
         guest.expect_sync()

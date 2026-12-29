@@ -22,7 +22,7 @@ DUMP = fixture("usb-descriptors.bin")
 DEVICE_DESCRIPTOR, CONFIGURATION = DUMP[:18], DUMP[18:18 + 65]
 HID_REPORT_DESCRIPTOR = fixture("hid-report-descriptor-hidraw5.bin")
 SETTINGS, NAMES = fixture("feature-03.bin"), fixture("feature-08.bin")
-# Answer to C8 64 seen from the dumped OCTO (wire.md 9.4); the rest are fixtures/octo-1021 and golden vectors.
+# Answer to C8 64 seen from the dumped OCTO (octo-protocol.md); the rest are fixtures/octo-1021 and golden vectors.
 QUERY_ANSWER = bytes.fromhex("64 27 10 00 01 03 E8 03 FD 01 00 00")
 FAN8_PRESET = with_vector(SETTINGS, "settings-fan8-preset")
 

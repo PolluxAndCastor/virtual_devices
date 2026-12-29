@@ -13,13 +13,13 @@ Priorities are **assumed** for review. Missing data may be unavailable on a part
 |---|---|---|
 | High | AMPINEL, aquaduct mark II / III, aquaduct mark IV / V, aquaero 4, aquaero 5, aquastream ULTIMATE, aquastream XT, farbwerk 360, farbwerk USB, high flow USB, mps flow 100, poweradjust 3, tubemeter | First recording of each model |
 | High | aquaero 6 2104 | Control mappings from the Windows software |
-| High | high flow NEXT 1017 | Windows software pages and controls if already accessible |
+| High | high flow NEXT 1017 | Control mappings from the Windows software |
 | High | high flow NEXT 1017 | An existing setup with an external temperature probe |
 | High | LEAKSHIELD 1022 | Windows software pages and controls if already accessible |
-| High | OCTO 1020 | Windows software pages and controls if already accessible |
+| High | OCTO 1020 | Control mappings from the Windows software |
 | High | QUADRO 1034 | Control mappings from the Windows software |
 | High | VISION 1018 | Missing features 0x05, 0x07, 0x09, 0x0a, if returned by the recorder |
-| High | VISION 1018 | Windows software pages and controls if already accessible |
+| High | VISION 1018 | Control mappings from the Windows software |
 | Medium | high flow NEXT 1017 | An existing setup in the gap from 50 to 150 l/h |
 | Medium | LEAKSHIELD 1022 | An existing setup with a flow feed |
 | Medium | Any model | Other firmware already installed or an unrepresented configuration |
@@ -38,19 +38,19 @@ to writes. A dash means there is no such evidence in this recording.
 | [D5 NEXT](../fixtures/d5next-1027/) | 1027 | 1 | 121 | 809 B | 45 | 378 | 278 | — |
 | [D5 NEXT](../fixtures/d5next-1027-2/) | 1027 | 2 | 120 | 809 B | 45 | 379 | 278 | — |
 | [D5 NEXT](../fixtures/d5next-1027-3/) | 1027 | 3 | 120 | 809 B | — | — | — | — |
-| [high flow NEXT](../fixtures/highflow-1017/) | 1017 | 1 | 120 | 682 B | — | — | — | 15 |
+| [high flow NEXT](../fixtures/highflow-1017/) | 1017 | 1 | 120 | 682 B | 20 | — | — | 15 |
 | [high flow NEXT](../fixtures/highflow-1017-2/) | 1017 | 2 | 121 | 682 B | — | — | — | — |
 | [LEAKSHIELD](../fixtures/leakshield-1022/) | 1022 | 1 | 241 | 750 B | — | — | — | — |
 | [LEAKSHIELD](../fixtures/leakshield-1022-2/) | 1022 | 2 | 240 | 750 B | — | — | — | — |
-| [OCTO](../fixtures/octo-1020/) | 1020 | 1 | 121 | 1631 B | — | — | — | 51 |
+| [OCTO](../fixtures/octo-1020/) | 1020 | 1 | 121 | 1631 B | 33 | — | — | 51 |
 | [QUADRO](../fixtures/quadro-1034/) | 1034 | 1 | 119 | 961 B | 28 | — | — | — |
-| [VISION](../fixtures/vision-1018/) | 1018 | 1 | 241 | 989 B | — | — | — | — |
+| [VISION](../fixtures/vision-1018/) | 1018 | 1 | 241 | 989 B | 23 | — | — | — |
 
 ## Earlier OCTO evidence
 
 The [manual OCTO 1021 dump](../fixtures/octo-1021/) holds **seen** descriptors, settings
 and one status report. The [bench](../bench/README.md) documents **measured** responses
-including fan and pump speed changes. [Golden vectors](spec/golden.md) include test cases
+including fan and pump speed changes. [Golden vectors](fidelity.md#evidence-and-sources) include test cases
 with their own evidence marks. These sources are separate from the recorder inventory.
 
 ## Reading the data

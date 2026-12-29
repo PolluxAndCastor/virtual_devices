@@ -1,5 +1,6 @@
 """Generate the contributor catalogue from public recordings, never from local recorder state."""
 
+import re
 import subprocess
 from statistics import median
 
@@ -117,7 +118,7 @@ def generate(root=recorded.FIXTURES):
         lines += ["", "## Earlier OCTO evidence", "",
                   "The [manual OCTO 1021 dump](../fixtures/octo-1021/) holds **seen** descriptors, settings",
                   "and one status report. The [bench](../bench/README.md) documents **measured** responses",
-                  "including fan and pump speed changes. [Golden vectors](spec/golden.md) include test cases",
+                  "including fan and pump speed changes. [Golden vectors](fidelity.md#evidence-and-sources) include test cases",
                   "with their own evidence marks. These sources are separate from the recorder inventory."]
     lines += ["", "## Reading the data", "",
               "Intervals are **measured** between status reports. Ranges are **decoded** from the",
@@ -142,22 +143,38 @@ def recordings_only(since, folder):
     return bool(changed) and all(name.startswith((b"fixtures/", b"setups/")) for name in changed)
 
 
+def refresh_badges(text, profiles, units):
+    for label, count in (("device profiles", profiles), ("recorded units", units)):
+        slug = label.replace(" ", "%20")
+        pattern = rf"({label}: )\d+(\]\(https://img\.shields\.io/badge/{slug}-)\d+(?=-)"
+        text, matches = re.subn(pattern, rf"\g<1>{count}\g<2>{count}", text)
+        if matches != 1:
+            raise ValueError(f"Expected one {label} badge in README.md")
+    return text
+
+
 def run(write=False, check=False, path=DOCUMENT, since=None):
     """Those who send with the device collector cannot update the catalogue. With `since`, a change of nothing outside
     `fixtures/` and `setups/` may leave it stale."""
     if since and not check:
         raise ValueError("--since needs --check")
     text = generate()
+    files = {path: text.encode()}
+    if path == DOCUMENT and (write or check):
+        readme = path.parent.parent / "README.md"
+        files[readme] = refresh_badges(readme.read_text(encoding="utf-8"), len(CATALOG),
+                                      len(catalogue(recorded.FIXTURES))).encode()
     if write:
-        path.write_bytes(text.encode())
+        for target, data in files.items():
+            target.write_bytes(data)
     elif check:
-        if not path.is_file() or path.read_bytes() != text.encode():
+        if any(not target.is_file() or target.read_bytes() != data for target, data in files.items()):
             if since and recordings_only(since, path.parent):
-                print("Notice for the maintainer: docs/coverage.md does not list this change yet. The contributor "
+                print("Notice for the maintainer: the catalogue or README counts need updating. The contributor "
                       "need not update it.\nCI does not check that every file in fixtures/ and setups/ belongs there. Look at the "
-                      "list of files before you merge.\nWhen merging, run python3 -m virtual_devices coverage --write and commit the file.")
+                      "list of files before you merge.\nWhen merging, run python3 -m virtual_devices coverage --write and commit the changes.")
                 return 0
-            print("Recording catalogue is stale. Run python3 -m virtual_devices coverage --write")
+            print("Recording catalogue or README counts are stale. Run python3 -m virtual_devices coverage --write")
             return 1
         print("Recording catalogue is current.")
     else:

@@ -7,7 +7,7 @@ from vm.window import compare_windows, patched, verified_transfer
 
 
 class WindowTransfers(unittest.TestCase):
-    # See docs/linux-window.md for the OCTO 1021 preset and flow recordings from X.96.
+    # Preset and flow edits as X.96 made them on the virtual OCTO 1021 (docs/usb.md, The Windows software).
     def setUp(self):
         self.preset = patched(fixture("feature-03.bin"), 686, b"\x0e\x74")
         self.write = (b"\x21\x09\x03", self.preset, OK)
@@ -29,7 +29,7 @@ class WindowTransfers(unittest.TestCase):
                 verified_transfer(bad, self.preset)
 
     def test_only_observed_windows_side_effects_are_allowed(self):
-        # X.96 preset edit on the virtual OCTO, documented in docs/windows-guest.md.
+        # X.96 preset edit on the virtual OCTO, documented in docs/usb.md.
         recorded = self.preset
         for offset in [25, 34, 52, 61, 70]:
             recorded = patched(recorded, offset, b"\x05\x78")

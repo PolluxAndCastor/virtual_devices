@@ -1,5 +1,5 @@
 {
- "about": "Byte vectors from Coldplate's tests for the OCTO (0c70:f011, firmware 1021). Hex is space-separated bytes. 'whole' true: hex is the whole report or packet; false: 'fields' give offset and bytes, the rest is 'base'. Described in docs/spec/golden.md.",
+ "about": "Byte vectors from Coldplate's tests for the OCTO (0c70:f011, firmware 1021). Hex is space-separated bytes. 'whole' true: hex is the whole report or packet; false: 'fields' give offset and bytes, the rest is 'base'. Described in docs/fidelity.md.",
  "coldplate_commit": "d816c6d",
  "vectors": [
   {
