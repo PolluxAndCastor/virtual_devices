@@ -44,7 +44,7 @@ to writes. A dash means there is no such evidence in this recording.
 | [LEAKSHIELD](../fixtures/leakshield-1022-2/) | 1022 | 2 | 240 | 750 B | — | — | — | — |
 | [OCTO](../fixtures/octo-1020/) | 1020 | 1 | 121 | 1631 B | 33 | — | — | 51 |
 | [QUADRO](../fixtures/quadro-1034/) | 1034 | 1 | 119 | 961 B | 28 | — | — | — |
-| [VISION](../fixtures/vision-1018/) | 1018 | 1 | 241 | 989 B | 23 | — | — | — |
+| [VISION](../fixtures/vision-1018/) | 1018 | 1 | 241 | 989 B | 23 | — | — | 1 |
 
 ## Earlier OCTO evidence
 
@@ -254,5 +254,7 @@ Missing feature reports 0x05, 0x07, 0x09, 0x0a.
 **Operating ranges**
 
 Readings remain **open**.
+
+Recorded reaction tests include same.
 
 Generated with `python3 -m virtual_devices coverage --write`.
