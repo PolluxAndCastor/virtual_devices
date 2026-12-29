@@ -1,0 +1,15 @@
+{
+  "collector": "0.8.0",
+  "devices": [
+    {
+      "folder": "vision-1018",
+      "said": {
+        "display": "swtich between 4 pages displaying various info (no inputs at the moments)",
+        "sensors": "no sensors connected"
+      }
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-29",
+  "system": "linux"
+}
